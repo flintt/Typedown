@@ -94,7 +94,7 @@ internal static partial class Program
         {
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 
@@ -180,7 +180,7 @@ internal static partial class Program
             try { await c.Call("test.window.navigate", new { windowId, route = "Main" }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 }

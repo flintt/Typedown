@@ -65,7 +65,7 @@ internal static partial class Program
         }
         finally
         {
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 }

@@ -176,8 +176,8 @@ internal static partial class Program
         {
             try { await c.Call("test.save.holdDiskCompare", new { ms = 0 }); } catch { }
             try { await c.Call("test.dialogs.dismiss"); } catch { }
-            try { await c.Call("document.close", new { documentId = id }); } catch { }
-            if (blank != null) try { await c.Call("document.close", new { documentId = blank }); } catch { }
+            // The untitled one has text (unsaved, document.close refuses it), the file's may have a line not saved.
+            await Discard(c, notes, id, blank);
         }
     }
 }

@@ -1145,6 +1145,47 @@ namespace Typedown.Services.Automation
                 }
                 return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["closed"] = closed, ["texts"] = texts };
             }));
+            // A document closed with its changes let go and nothing asked: a case's clean-up. document.close refuses one with
+            // unsaved changes (edited, or untitled with text) and has no "discard": a case's own stayed open for the cases
+            // after it (DS02 met MK05's untitled one). Shown, the page's latest text taken in and counted as saved, it closes
+            // as the tab's close button closes a saved one; a page that does not answer brings the question after all,
+            // answered Don't save. The window's only document makes way for a new empty one first (the window stays, as
+            // with document.close); one that is empty and untitled already is left as it is (closed: false).
+            methods.Add(new MethodDescriptor("test.document.discard", null, "test.document.discard/1", async (c, ct) =>
+            {
+                var documentId = c.Params.RequiredString("documentId", allowEmpty: false);
+                var found = await Core.Services.AutomationWindows.FindDocumentAsync(documentId)
+                    ?? throw new AutomationException(AutomationErrorKind.document_not_found, "no such document");
+                var windowId = found.Window.WindowId;
+                return await await Core.Services.AutomationWindows.Registry.OnWindowAsync(windowId, async app =>
+                {
+                    var tabs = app.TabsViewModel;
+                    var file = app.FileViewModel;
+                    var editor = app.EditorViewModel;
+                    var tab = found.Tab;
+                    Newtonsoft.Json.Linq.JToken? Result(bool closed) => new Newtonsoft.Json.Linq.JObject { ["closed"] = closed, ["windowId"] = windowId };
+                    if (!tabs.Tabs.Contains(tab)) throw new AutomationException(AutomationErrorKind.document_not_found, "no such document");
+                    // A tab of the last session never read: nothing in it, and its close shows and asks nothing.
+                    if (tab.Pending && tab != tabs.ActiveTab && tabs.Tabs.Count > 1) return Result(await tabs.CloseTab(tab));
+                    if (tabs.Tabs.Count == 1 && tab == tabs.ActiveTab && tabs.IsActiveTabBlank) return Result(false);
+                    if (tab != tabs.ActiveTab) await tabs.SwitchTo(tab);
+                    if (tab != tabs.ActiveTab || !tabs.Tabs.Contains(tab))
+                        throw new AutomationException(AutomationErrorKind.editor_not_ready, "the document could not be shown to be let go");
+                    // What the page reports later is then what was saved: it does not turn unsaved again before the close.
+                    // Asked as the close asks (keepSource), so the close's own flush brings nothing new.
+                    var synced = await editor.WaitForLoadAsync(5000) && await editor.FlushContentAsync(2000, keepSource: true);
+                    editor.FileHash = editor.CurrentHash;
+                    editor.Saved = true;
+                    file.AutoBackup.DeleteBackup(file.FilePath, tab.DocumentId);
+                    Core.Utilities.Log.Debug($"test host: {documentId} let go (page {(synced ? "in step" : "not answering")}, {tabs.Tabs.Count} tab(s))");
+                    if (tabs.Tabs.Count == 1)
+                    {
+                        await AnsweringDontSave(app, async () => { await file.NewDocumentAsync(); return true; });
+                        if (tabs.Tabs.Count == 1) throw new AutomationException(AutomationErrorKind.editor_not_ready, "no new document came to take the place of the window's only one");
+                    }
+                    return Result(await AnsweringDontSave(app, () => tabs.CloseTab(tab)));
+                });
+            }));
             // The open dialog's colours and the custom theme's, to tell whether the dialog wears the theme.
             methods.Add(new MethodDescriptor("test.dialog.colours", null, "test.dialog.colours/1", (c, ct) =>
                 Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
@@ -1449,6 +1490,37 @@ namespace Typedown.Services.Automation
                     return (Newtonsoft.Json.Linq.JToken?)result;
                 })));
             AddHomeMethods(methods);
+        }
+
+        // Work on a window's thread that may ask whether to save (a tab closed, a new document in the only one's place),
+        // the question answered Don't save when it comes (test.document.discard lets the changes go). Any other dialog is
+        // left alone: given up on after 15 s, its title said.
+        private static async System.Threading.Tasks.Task<bool> AnsweringDontSave(Core.ViewModels.AppViewModel app, Func<System.Threading.Tasks.Task<bool>> work)
+        {
+            var question = Core.Utilities.Locale.GetDialogString("AsKToSaveTitle");
+            var answered = new System.Collections.Generic.HashSet<Core.Controls.AppContentDialog>();
+            System.Collections.Generic.List<Core.Controls.AppContentDialog> Shown() =>
+                (app.XamlRoot?.Content as global::Microsoft.UI.Xaml.Controls.Panel)?.Children.OfType<Core.Controls.AppContentDialog>()
+                    .Where(d => d.IsLoaded && d.Visibility == global::Microsoft.UI.Xaml.Visibility.Visible).ToList()
+                ?? new System.Collections.Generic.List<Core.Controls.AppContentDialog>();
+            var running = work();
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            while (!running.IsCompleted && clock.ElapsedMilliseconds < 15000)
+            {
+                await System.Threading.Tasks.Task.WhenAny(running, System.Threading.Tasks.Task.Delay(100));
+                if (running.IsCompleted) break;
+                foreach (var dialog in Shown().Where(d => d.Title as string == question && !answered.Contains(d)))
+                {
+                    if (dialog.SecondaryButton is not { IsEnabled: true } dontSave || dontSave.Visibility != global::Microsoft.UI.Xaml.Visibility.Visible) continue;
+                    answered.Add(dialog);
+                    Core.Utilities.Log.Debug("test host: asked whether to save a document let go: Don't save");
+                    ((global::Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider)new global::Microsoft.UI.Xaml.Automation.Peers.ButtonAutomationPeer(dontSave)).Invoke();
+                }
+            }
+            if (!running.IsCompleted)
+                throw new AutomationException(AutomationErrorKind.editor_not_ready, "not done within 15 s; dialogs open: "
+                    + string.Join(", ", Shown().Select(d => d.Title?.ToString() ?? d.GetType().Name)));
+            return await running;
         }
 
         // The first element of the type in the window's tree (a menu bar item, the folder pane, the home page).

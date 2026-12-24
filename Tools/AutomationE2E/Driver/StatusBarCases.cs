@@ -479,8 +479,7 @@ internal static partial class Program
             try { Send(Key(0x1B, false), Key(0x1B, true)); } catch { }
             try { await c.Call("test.dialogs.dismiss"); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "StatusBarHiddenItems", value = hidden }); } catch { }
-            foreach (var d in new[] { gbkId, otherId, id })
-                if (d != null) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+            await Discard(c, notes, gbkId, otherId, id);
         }
     }
     // The heading the caret is under, and a click on it opens the outline.

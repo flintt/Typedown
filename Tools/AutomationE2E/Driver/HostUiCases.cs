@@ -401,7 +401,7 @@ internal static partial class Program
         finally
         {
             try { await CloseMenus(); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 
@@ -467,7 +467,7 @@ internal static partial class Program
         {
             try { other?.Kill(); other?.WaitForExit(3000); } catch { }
             try { await Activate(window); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 

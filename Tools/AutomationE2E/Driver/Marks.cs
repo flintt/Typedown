@@ -75,7 +75,7 @@ internal static partial class Program
         }
         async Task Reopen()
         {
-            await c.Call("document.close", new { documentId = id, discard = true });
+            await c.Call("document.close", new { documentId = id });
             await Task.Delay(800);
             id = await Open(c, path);
             windowId = await WindowIdOf(c, id);
@@ -159,7 +159,7 @@ internal static partial class Program
             Check(texts.SequenceEqual(wanted), $"closed and opened again, the three marks are there ({string.Join(" | ", texts)})");
 
             // Changed outside: lines added at the top, the last marked paragraph gone.
-            await c.Call("document.close", new { documentId = id, discard = true });
+            await c.Call("document.close", new { documentId = id });
             await Task.Delay(800);
             var outside = "# MK01 marks\n\nOne.\n\nTwo.\n\nThree.\n\n" + saved.Substring(saved.IndexOf("Added line above.", StringComparison.Ordinal)).Replace("Closing paragraph at the end.\n", "");
             File.WriteAllText(path, outside);
@@ -220,7 +220,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 
@@ -281,7 +281,7 @@ internal static partial class Program
         {
             try { await c.Call("test.settings.set", new { windowId, name = "ShortcutNextMark", value = before }); } catch { }
             try { if (await Section() != "") { await c.Call("test.window.navigate", new { windowId, route = "Settings/General" }); await Task.Delay(500); } } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 
@@ -363,7 +363,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
-            foreach (var d in new[] { id, other }) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+            await Discard(c, notes, id, other);
         }
     }
     /// <summary>
@@ -435,7 +435,7 @@ internal static partial class Program
             Check(m.SequenceEqual(new[] { Line("| r2 | value 2 |") }), $"Ctrl+F2 there again takes the HTML block's mark off ({string.Join(",", m)})");
 
             // Closed and opened again: r2's mark on r2.
-            await c.Call("document.close", new { documentId = id, discard = true });
+            await c.Call("document.close", new { documentId = id });
             await Task.Delay(800);
             id = await Open(c, path);
             windowId = await WindowIdOf(c, id);
@@ -458,7 +458,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("window.setView", new { windowId, mode = "visual" }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
     /// <summary>
@@ -551,7 +551,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
-            foreach (var d in new[] { id, other }) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+            await Discard(c, notes, id, other);
         }
     }
 }

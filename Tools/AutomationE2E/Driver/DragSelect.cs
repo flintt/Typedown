@@ -171,7 +171,7 @@ internal static partial class Program
         {
             if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
             try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
         Check(failures.Count == 0, string.Join("; ", failures));
     }
@@ -415,7 +415,7 @@ internal static partial class Program
             if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
             try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
         Check(failures.Count == 0, string.Join("; ", failures));
     }
@@ -490,7 +490,7 @@ internal static partial class Program
         {
             if (pressed) Up();
             try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 
@@ -573,7 +573,7 @@ internal static partial class Program
         {
             if (pressed) Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0004 } } });
             try { await c.Call("window.setView", new { windowId, mode = "visual", sidePane = new { open = false } }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
         Check(failures.Count == 0, string.Join("; ", failures));
     }

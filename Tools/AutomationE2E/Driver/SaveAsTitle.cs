@@ -77,7 +77,7 @@ internal static partial class Program
                 Chord("Esc");
                 await Task.Delay(500);
             }
-            foreach (var d in made) try { await c.Call("document.close", new { documentId = d, discard = true }); } catch { }
+            await Discard(c, notes, made.ToArray());
         }
     }
 }

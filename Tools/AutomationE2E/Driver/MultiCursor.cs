@@ -162,7 +162,7 @@ internal static partial class Program
         {
             try { Send(Key(Ctrl, true), Key(Alt, true)); } catch { }
             try { await c.Call("window.setView", new { windowId, mode = "visual" }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 }

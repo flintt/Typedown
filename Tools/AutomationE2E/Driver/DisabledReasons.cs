@@ -92,7 +92,8 @@ internal static partial class Program
             try { await c.Call("test.favorites.clear"); } catch { }
             try { await c.Call("document.save", new { documentId = id }); } catch { }
             try { await c.Call("document.close", new { documentId = id }); } catch { }
-            if (untitled != null) try { await c.Call("document.close", new { documentId = untitled }); } catch { }
+            // Untitled with text, so unsaved: document.close refuses it, and it stayed in the window for the cases after.
+            await Discard(c, notes, untitled);
             try { await c.Call("test.settings.set", new { windowId, name = "AlwaysShowTabBar", value = false }); } catch { }
             try { await c.Call("test.settings.set", new { windowId, name = "StatusBarHiddenItems", value = hidden }); } catch { }
         }

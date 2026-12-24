@@ -151,6 +151,8 @@ internal static partial class Program
                 try { await Set(name, value); } catch (Exception e) { notes.Add($"{name} not put back: {e.Message.Split('\n')[0]}"); }
             // The menu bar made again with the keys put back.
             try { await c.Call("test.window.navigate", new { windowId, route = "Settings/Shortcut" }); await Task.Delay(800); await LeaveSettings(); } catch { }
+            // Its documents let go: B's list, indented by the key Indent was given, stayed open unsaved for the cases after.
+            await Discard(c, notes, a, b);
         }
     }
 
@@ -189,7 +191,7 @@ internal static partial class Program
         async Task CloseNew()
         {
             foreach (var d in await Docs(otherId))
-                if (string.IsNullOrEmpty((string?)d["path"])) try { await c.Call("document.close", new { documentId = (string)d["documentId"]!, discard = true }); } catch { }
+                if (string.IsNullOrEmpty((string?)d["path"])) await Discard(c, notes, (string)d["documentId"]!);
             await Task.Delay(500);
         }
         try
@@ -257,7 +259,7 @@ internal static partial class Program
             PostMessage(other, 0x0010, IntPtr.Zero, IntPtr.Zero); // WM_CLOSE: the other window
             await Task.Delay(1500);
             try { if (await Section() != "") await c.Call("test.window.navigate", new { windowId, route = "Settings/General" }); } catch { }
-            try { await c.Call("document.close", new { documentId = a, discard = true }); } catch { }
+            await Discard(c, notes, a);
         }
     }
 

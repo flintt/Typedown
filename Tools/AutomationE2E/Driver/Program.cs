@@ -1101,6 +1101,23 @@ internal static partial class Program
 
     private static async Task<long> Revision(Client c, string id) => (long)(await c.Call("document.get", new { documentId = id, consistency = "latest" }))["revision"]!;
 
+    /// <summary>
+    /// A case's clean-up of its own documents: each closed whatever it holds, its changes let go and nothing asked
+    /// (test.document.discard; the window's only one makes way for a new empty one). document.close refuses a document
+    /// with unsaved changes - edited, or untitled with text - and has no "discard" (the cases called it with one): those
+    /// stayed open for the cases after (DS02 met MK05's untitled document, and KU01-KU04 noted "could not be closed"). One
+    /// gone already, or never made (null), is nothing to do; any other failure is a note, never the case's.
+    /// </summary>
+    private static async Task Discard(Client c, List<string> notes, params string?[] documentIds)
+    {
+        foreach (var id in documentIds.OfType<string>().Where(d => d.Length > 0).Distinct())
+        {
+            try { await c.Call("test.document.discard", new { documentId = id }); }
+            catch (JsonRpcRemoteException e) when ((string?)e.ErrorData?["kind"] == "document_not_found") { }
+            catch (Exception e) { notes.Add($"clean-up: {id[..Math.Min(6, id.Length)]} not let go: {e.Message.Split('\n')[0]}"); }
+        }
+    }
+
     // ---- cases ----
 
     private static async Task S0(List<string> notes)
@@ -5410,11 +5427,12 @@ internal static partial class Program
         }
         finally
         {
-            // Nothing of this case left for the next ones: the setting off, the file as it was, the untitled one emptied.
+            // Nothing of this case left for the next ones: the setting off, both documents closed.
             var windowId = await WindowIdOf(after, keptId);
             try { await after.Call("test.settings.set", new { windowId, name = "KeepUnsavedOnClose", value = false }); } catch { }
-            try { await after.Call("document.replace", new { documentId = keptId, baseRevision = await Revision(after, keptId), text = "# KU01\n\nsaved\n" }); await after.Call("document.save", new { documentId = keptId }); await after.Call("document.close", new { documentId = keptId }); } catch (Exception ex) { notes.Add("cleanup titled: " + ex.Message.Split('\n')[0]); }
-            try { await after.Call("document.replace", new { documentId = u, baseRevision = await Revision(after, u), text = "\n" }); await after.Call("document.close", new { documentId = u }); } catch (Exception ex) { notes.Add("cleanup untitled: " + ex.Message.Split('\n')[0]); }
+            // Both let go. The untitled one, emptied and then closed as the window's only document, came back "could not
+            // be closed": the new empty document meant to take its place was made in its own tab.
+            await Discard(after, notes, keptId, u);
         }
     }
 
@@ -5486,8 +5504,7 @@ internal static partial class Program
             var keptId = (string?)kept?["documentId"];
             var windowId = keptId != null ? await WindowIdOf(after, keptId) : null;
             if (windowId != null) try { await after.Call("test.settings.set", new { windowId, name = "KeepUnsavedOnClose", value = false }); } catch { }
-            if (keptId != null) try { await after.Call("document.close", new { documentId = keptId }); } catch { }
-            try { await after.Call("document.replace", new { documentId = u, baseRevision = await Revision(after, u), text = "\n" }); await after.Call("document.close", new { documentId = u }); } catch (Exception ex) { notes.Add("cleanup untitled: " + ex.Message.Split('\n')[0]); }
+            await Discard(after, notes, keptId, u);
         }
     }
 
@@ -5610,8 +5627,9 @@ internal static partial class Program
         {
             var windowId = await WindowIdOf(after, keptId);
             try { await after.Call("test.settings.set", new { windowId, name = "KeepUnsavedOnClose", value = false }); } catch { }
-            try { await after.Call("document.replace", new { documentId = keptId, baseRevision = await Revision(after, keptId), text = "# KU04\n\nsaved\n" }); await after.Call("document.save", new { documentId = keptId }); await after.Call("document.close", new { documentId = keptId }); } catch (Exception ex) { notes.Add("cleanup titled: " + ex.Message.Split('\n')[0]); }
-            try { await after.Call("document.replace", new { documentId = u, baseRevision = await Revision(after, u), text = "\n" }); await after.Call("document.close", new { documentId = u }); } catch (Exception ex) { notes.Add("cleanup untitled: " + ex.Message.Split('\n')[0]); }
+            // Both let go. The untitled one, emptied and then closed as the window's only document, came back "could not
+            // be closed": the new empty document meant to take its place was made in its own tab.
+            await Discard(after, notes, keptId, u);
         }
     }
 
@@ -5660,8 +5678,7 @@ internal static partial class Program
         {
             try { await c.Call("test.editor.flushWait", new { ms = 0 }); } catch { }
             try { await c.Call("test.dialogs.dismiss"); } catch { }
-            try { await c.Call("document.replace", new { documentId = u, baseRevision = await Revision(c, u), text = "\n" }); await c.Call("document.close", new { documentId = u }); } catch (Exception ex) { notes.Add("cleanup untitled: " + ex.Message.Split('\n')[0]); }
-            try { await c.Call("document.close", new { documentId = t }); } catch (Exception ex) { notes.Add("cleanup titled: " + ex.Message.Split('\n')[0]); }
+            await Discard(c, notes, u, t);
         }
     }
 

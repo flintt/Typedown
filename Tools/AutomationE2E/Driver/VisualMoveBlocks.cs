@@ -80,7 +80,7 @@ internal static partial class Program
         }
         finally
         {
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
         await Mv02View(notes, run);
     }
@@ -167,7 +167,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("test.settings.set", new { windowId, name = "HideDone", value = false }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 }

@@ -72,7 +72,7 @@ internal static partial class Program
             PostMessage(window, 0x0010, IntPtr.Zero, IntPtr.Zero); // WM_CLOSE: the window of its own
             await Task.Delay(1500);
             try { await c.Call("test.settings.set", new { windowId = firstWindow, name = "ShortcutOpenFolder", value = (object?)null }); } catch { }
-            try { await c.Call("document.close", new { documentId = first, discard = true }); } catch { }
+            await Discard(c, notes, first);
         }
     }
 
@@ -160,7 +160,7 @@ internal static partial class Program
         finally
         {
             try { await c.Call("test.settings.set", new { windowId, name = "ReadOnly", value = false }); } catch { }
-            try { await c.Call("document.close", new { documentId = id, discard = true }); } catch { }
+            await Discard(c, notes, id);
         }
     }
 }
