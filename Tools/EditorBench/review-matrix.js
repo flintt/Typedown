@@ -392,7 +392,8 @@ else (async () => {
         await flush();
         await typeAt('Last para', 'B', true);
         const r = await review(); row.n = r.revisions.length;
-        if (r.revisions.length !== 2 || r.revisions.some(x => x.newText.length > 1 || x.oldText)) { row.result = 'FAIL'; row.why.push(JSON.stringify(r.revisions.map(x => [x.oldText, x.newText]))); }
+        // Each the word typed into, whole (the user's 91): "paragraph" made "paraAgraph", one letter more and nothing else.
+        if (r.revisions.length !== 2 || r.revisions.some(x => x.oldText !== 'paragraph' || x.newText.length !== x.oldText.length + 1 || /\s/.test(x.newText))) { row.result = 'FAIL'; row.why.push(JSON.stringify(r.revisions.map(x => [x.oldText, x.newText]))); }
     });
     await flow('review off and on again', async row => {
         await mode(false, false); await load(para.text, para.text);
@@ -418,7 +419,8 @@ else (async () => {
         await typeAt('Middle para', 'C', true);
         const r = await review(); row.n = r.revisions.length;
         const texts = r.revisions.map(x => x.newText).sort().join(',');
-        if (texts !== 'A,C') { row.result = 'FAIL'; row.why.push(texts); }
+        // (The words typed into, whole: the user's 91.)
+        if (texts !== 'paraAgraph,paraCgraph') { row.result = 'FAIL'; row.why.push(texts); }
     });
     // Two list items (and two paragraphs) written a while apart, the later one typed on at the end of the first: two
     // revisions; rejecting the later leaves the first, accepting the first leaves the later (the user, 2026-11-07).
@@ -538,7 +540,8 @@ else (async () => {
         const r = await review(); row.n = r.revisions.length; row.paths = r.paths;
         row.marked = r.revisions.reduce((s, x) => s + x.newText.length + x.oldText.length, 0);
         row.why.push(`chars ${current.length}, revisions before ${n0}`);
-        if (r.revisions.length !== n0 + 1 || row.marked > n0 * 8 + 1 + 8) { row.result = 'FAIL'; row.why.push('after ' + r.revisions.length); }
+        // The letter typed is its word changed, whole (the user's 91): a word of up to 7 letters deleted and put in again.
+        if (r.revisions.length !== n0 + 1 || row.marked > n0 * 8 + 15 + 8) { row.result = 'FAIL'; row.why.push('after ' + r.revisions.length); }
         if (r.paths.gaveUp) { row.result = 'FAIL'; row.why.push('the diff gave up'); }
     });
 
