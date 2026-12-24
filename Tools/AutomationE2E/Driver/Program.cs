@@ -554,7 +554,12 @@ internal static partial class Program
     {
         var part = outputFile + ".part";
         File.WriteAllText(part, summary.ToString(Formatting.Indented));
-        File.Move(part, outputFile, true);
+        // A moment's sharing violation (a virus scanner reading the file just written) is waited out.
+        for (var attempt = 0; ; attempt++)
+        {
+            try { File.Move(part, outputFile, true); return; }
+            catch (IOException) when (attempt < 10) { Thread.Sleep(200); }
+        }
     }
 
     /// <summary>The cases so far into result.json after each case; a failure to write it fails no case.</summary>
