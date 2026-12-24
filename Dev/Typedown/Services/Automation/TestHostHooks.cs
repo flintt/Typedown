@@ -135,6 +135,36 @@ namespace Typedown.Services.Automation
                 Core.ViewModels.EditorViewModel.TestDropFlushAnswers = c.Params.OptionalBoolean("drop", true);
                 return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["drop"] = Core.ViewModels.EditorViewModel.TestDropFlushAnswers });
             }));
+            // A flush's answer waited for at least ms (0: as the app waits): a new page let go is surely there before a flush
+            // it could not answer gives up (KU02, a window closed while its page loads again).
+            methods.Add(new MethodDescriptor("test.editor.flushWait", null, "test.editor.flushWait/1", (c, ct) =>
+            {
+                Core.ViewModels.EditorViewModel.TestFlushWaitMs = (int)(c.Params.OptionalInteger("ms", 0, 60000) ?? 0);
+                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["ms"] = Core.ViewModels.EditorViewModel.TestFlushWaitMs });
+            }));
+            // The next new editor page held (hold: true) or let go (false): its ask for its settings waits, the page not there
+            // meanwhile, and a flush posted to it is lost, as one to a page whose script has not started (KU02, KU05).
+            methods.Add(new MethodDescriptor("test.editor.holdPage", null, "test.editor.holdPage/1", (c, ct) =>
+            {
+                var hold = c.Params.OptionalBoolean("hold", true);
+                var before = Core.ViewModels.EditorViewModel.TestPageHold;
+                Core.ViewModels.EditorViewModel.TestPageHold = hold ? new System.Threading.Tasks.TaskCompletionSource<bool>(System.Threading.Tasks.TaskCreationOptions.RunContinuationsAsynchronously) : null;
+                before?.TrySetResult(true);
+                return System.Threading.Tasks.Task.FromResult((Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["hold"] = hold });
+            }));
+            // The window's editor page as the host sees it: no page to answer (its process gone, a new one not asking for its
+            // settings yet), a new page's ask held (test.editor.holdPage), the flushes lost to it, the load given and the
+            // one the page confirmed.
+            methods.Add(new MethodDescriptor("test.editor.page", null, "test.editor.page/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                    (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["away"] = app.EditorViewModel.PageAway,
+                        ["held"] = app.EditorViewModel.TestPageHeld,
+                        ["flushesLost"] = app.EditorViewModel.TestFlushesLost,
+                        ["loadId"] = app.EditorViewModel.LoadId,
+                        ["confirmedLoadId"] = app.EditorViewModel.ConfirmedLoadId,
+                    })));
             // The web view as the app sees it: whether WinUI counts it visible, suspended, its size, the window's state.
             methods.Add(new MethodDescriptor("test.webview.state", null, "test.webview.state/1", (c, ct) =>
                 Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>

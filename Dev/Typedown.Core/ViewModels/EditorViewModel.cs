@@ -357,6 +357,14 @@ namespace Typedown.Core.ViewModels
             // When the page's ask reached the host, and when the answer was ready (the startup document in place): the
             // page's own "settings asked/received" around them say where its wait went.
             StartupTiming.Reached("settings asked of the host");
+            if (TestPageHold is { } hold && awaitingNewPage && Config.IsAutomationTestHost)
+            {
+                TestPageHeld = true;
+                Log.Debug("test host: the new page's ask for its settings held");
+                await Task.WhenAny(hold.Task, Task.Delay(15000));
+                TestPageHeld = false;
+                Log.Debug("test host: the new page let go");
+            }
             awaitingNewPage = false;
             if (FirstStart)
             {
@@ -1333,6 +1341,7 @@ namespace Typedown.Core.ViewModels
             // document back; half a second for the others, as before.
             var length = Markdown?.Length ?? 0;
             var wait = timeoutMs ?? (length >= CoverFromChars ? (keepSource ? 8000 : 3000) : 500);
+            if (TestFlushWaitMs > wait && Config.IsAutomationTestHost) wait = TestFlushWaitMs;
             var token = ++flushToken;
             var waiter = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             // The load the flush is asked about: the page's answer names the load its text belongs to, and one about
@@ -1341,7 +1350,14 @@ namespace Typedown.Core.ViewModels
             lock (flushWaiters) { flushWaiters[token] = waiter; flushLoads[token] = LoadId; }
             try
             {
-                MarkdownEditor.PostMessage("FlushContent", new { token, keepSource });
+                // The test host holding a new page (TestPageHold): no page listens yet, and the flush is lost, as one posted to
+                // a page whose script has not started is.
+                if (TestPageHold != null && PageAway && Config.IsAutomationTestHost)
+                {
+                    TestFlushesLost++;
+                    Log.Debug($"test host: flush {token} lost, the new page held before it listens");
+                }
+                else MarkdownEditor.PostMessage("FlushContent", new { token, keepSource });
                 var finished = await Task.WhenAny(waiter.Task, Task.Delay(wait));
                 if (finished != waiter.Task) Log.Debug($"editor: flush {token} not answered in {wait} ms (load {LoadId}, {Markdown?.Length ?? 0} chars)");
                 return finished == waiter.Task && waiter.Task.Result; // ui-wait-ok: the page has answered (awaited WhenAny)
@@ -1357,6 +1373,25 @@ namespace Typedown.Core.ViewModels
 
         /// <summary>The test host's stand-in for a page that does not answer a flush (busy, or going away): its answers are dropped.</summary>
         public static bool TestDropFlushAnswers { get; set; }
+
+        /// <summary>
+        /// The test host's longer wait for a flush's answer (0: the usual one): a new page let go is surely there before a
+        /// flush it could not answer gives up - a window closed while its page loads again (E2E KU02).
+        /// </summary>
+        public static int TestFlushWaitMs { get; set; }
+
+        /// <summary>
+        /// The test host holding the next new page (null: none): its ask for its settings waits until this completes (15 s
+        /// at most), the page not there meanwhile (PageAway), and a flush posted then is lost - as one posted to a page whose
+        /// script has not started is, which a page loading again had (E2E KU02: the window closed at that moment).
+        /// </summary>
+        public static TaskCompletionSource<bool> TestPageHold { get; set; }
+
+        /// <summary>A new page's ask for its settings waits at <see cref="TestPageHold"/> now.</summary>
+        public bool TestPageHeld { get; private set; }
+
+        /// <summary>The flushes lost to a page held (<see cref="TestPageHold"/>) in this window.</summary>
+        public int TestFlushesLost { get; private set; }
 
         private void OnContentFlushed(JToken args)
         {
