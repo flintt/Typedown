@@ -31,8 +31,14 @@ namespace Typedown.Core.Services
         /// </summary>
         public static string FeedJsonOverride { get; set; }
 
-        /// <summary>The check is offered: a feed, and not the Store's package (the Store updates it).</summary>
-        public static bool Available => FeedJsonOverride != null || (!string.IsNullOrEmpty(Typedown.Automation.Brand.UpdateFeedUrl) && !FromStore);
+        /// <summary>
+        /// The edition's word on whether this copy offers the check (null: it does). An edition whose installers go to stores
+        /// that allow no link at all turns it off for those.
+        /// </summary>
+        public static Func<bool> Allowed { get; set; }
+
+        /// <summary>The check is offered: a feed, not the Store's package (the Store updates it), and the edition allows it.</summary>
+        public static bool Available => FeedJsonOverride != null || (!string.IsNullOrEmpty(Typedown.Automation.Brand.UpdateFeedUrl) && !FromStore && (Allowed?.Invoke() ?? true));
 
         private static bool FromStore
         {
