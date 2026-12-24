@@ -41,7 +41,13 @@ internal static partial class Program
         string[] names = { "kiwi-1.md", "kiwi-2.md", "kiwi-3.md", "kiwi-4.md", "kiwi-big.md", "kiwi-notes.md", "kiwi-plain.md", "deep/kiwi-box" };
         string[] contents = { "apple.md", "deep/kiwi-box/inner.md" };
 
-        var doc = await Open(c, Fixture("fq01.md", "# FQ01\n"));
+        // The document in front in a folder of its own, with nothing else in it: the search looks beside the document too,
+        // and in the shared fixtures folder lay what the cases before left there - FI01's document has "kiwi" in it, a
+        // third content result ('Contents (3)'). Outside the tree's folder, as it was: no row of the tree is the file shown.
+        var docFolder = Path.Combine(fixtures, "fq01-doc");
+        if (Directory.Exists(docFolder)) Directory.Delete(docFolder, true);
+        Directory.CreateDirectory(docFolder);
+        var doc = await Open(c, Fixture(Path.Combine("fq01-doc", "fq01.md"), "# FQ01\n"));
         var windowId = await WindowIdOf(c, doc);
         var window = await WindowOf(windowId, c);
         try
