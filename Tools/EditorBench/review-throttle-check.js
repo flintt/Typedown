@@ -4,7 +4,7 @@
 // the next report's, 30 reports for 30 keys (the performance review's P14). Counted from its end, the keys between two
 // reports go in one.
 //
-// A document of about 110,000 characters in review with 300 revisions; 30 letters typed 40 ms apart, as it is and with each
+// A document of about 96,000 characters in review with 300 revisions; 30 letters typed 40 ms apart, as it is and with each
 // report made to take 300 ms (the host's postMessage held for it): the reports counted, the last one with every letter.
 const { openEditor } = require('./harness');
 
