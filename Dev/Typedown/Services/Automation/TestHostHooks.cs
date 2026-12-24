@@ -1005,6 +1005,42 @@ namespace Typedown.Services.Automation
                     }).ToArray());
                     return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["cards"] = cards, ["entries"] = entries, ["unread"] = Core.Services.NoticeHistory.Unread };
                 })));
+            // A start as administrator (Utilities/ElevatedLaunch): "full" (started so), "uac-off", "not-restarted", "builtin" -
+            // the notice the first window shows then, shown in this window now; "false" back to the real token. Its text.
+            methods.Add(new MethodDescriptor("test.elevated.notice", null, "test.elevated.notice/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var kind = c.Params.RequiredString("kind");
+                    Utilities.ElevatedLaunch.Simulated = kind == "false" ? null : Core.Utilities.ElevatedStart.FromTestName(kind);
+                    if (Utilities.ElevatedLaunch.Simulated is { } token)
+                    {
+                        Utilities.ElevatedLaunch.ShowNoticeAtStart(app, again: true);
+                        return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["text"] = Utilities.ElevatedLaunch.NoticeText(token), ["reason"] = Core.Utilities.ElevatedStart.ReasonOf(token).ToString() };
+                    }
+                    app.UIViewModel.HideNotice("elevated");
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject { ["text"] = null };
+                })));
+            // The hand-over's facts read for a file (its type's program, this app's id, the shell's elevation, the token)
+            // and every step of asking Explorer to open it but the last (ShellExecute): what a real elevated start would do.
+            methods.Add(new MethodDescriptor("test.elevated.probe", null, "test.elevated.probe/1", (c, ct) =>
+                Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>
+                {
+                    var path = c.Params.RequiredString("path", allowEmpty: false);
+                    var token = Utilities.ElevatedLaunch.ReadToken();
+                    var facts = Utilities.ElevatedLaunch.ReadFacts(token, new[] { Environment.ProcessPath ?? "", path });
+                    var opened = Utilities.ElevatedLaunch.ShellOpen(path, dryRun: true, out var said);
+                    return (Newtonsoft.Json.Linq.JToken?)new Newtonsoft.Json.Linq.JObject
+                    {
+                        ["token"] = Core.Utilities.ElevatedStart.Describe(token),
+                        ["shellElevated"] = facts.ShellElevated,
+                        ["ownHandler"] = facts.Files.Count == 1 ? facts.Files[0].OwnHandler : null,
+                        ["ownAppId"] = Utilities.ElevatedLaunch.OwnAppUserModelId(),
+                        ["decision"] = Core.Utilities.ElevatedStart.Decide(facts).ToString(),
+                        ["whyNot"] = Core.Utilities.ElevatedStart.WhyNot(facts),
+                        ["shellReached"] = opened,
+                        ["shellSaid"] = said,
+                    };
+                })));
             // The notices list emptied (a case starting from nothing).
             methods.Add(new MethodDescriptor("test.notices.clear", null, "test.notices.clear/1", (c, ct) =>
                 Core.Services.AutomationWindows.Registry.OnWindowAsync(c.Params.RequiredString("windowId"), app =>

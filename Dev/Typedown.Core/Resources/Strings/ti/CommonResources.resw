@@ -1691,4 +1691,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ኣይፋል፣ የቐንየለይ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ከም ኣመሓዳሪ ይሰርሕ ስለ ዘሎ፡ Windows ኣብኡ ፋይላት ወይ ኣቕሑ ክትጐትቱ ኣየፍቅድን።</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ዕጸዎ እሞ ብንቡር መገዲ ጀምሮ። ካልእ ፕሮግራም እንተ ኸፊትዎ፡ እቲ ፕሮግራም ከም ኣመሓዳሪ ይሰርሕ ኣሎ።</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ኣብዚ Windows ነፍሲ ወከፍ ፕሮግራም ከም ኣመሓዳሪ የካይድ፦ ቁጽጽር ሕሳብ ተጠቃሚ ኣብርህ፡ ኮምፒተር ዳግማይ ጀምር፡ ኣብ ክንዲ እቲ ዝተሃንጸ Administrator ብናትካ ሕሳብ እቶ።</value>
+  </data>
 </root>

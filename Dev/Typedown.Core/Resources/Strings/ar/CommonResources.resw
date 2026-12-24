@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>لا، شكرًا</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>يعمل {0} كمسؤول، لذلك لا يسمح Windows بسحب الملفات أو العناصر فيه.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>أغلقه ثم شغّله بالطريقة المعتادة. إذا كان برنامج آخر قد فتحه، فإن ذلك البرنامج يعمل كمسؤول.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>يشغّل Windows هنا كل البرامج كمسؤول: شغّل التحكم في حساب المستخدم، وأعد تشغيل الكمبيوتر، وسجّل الدخول بحسابك الخاص بدلاً من حساب Administrator المضمّن.</value>
+  </data>
 </root>

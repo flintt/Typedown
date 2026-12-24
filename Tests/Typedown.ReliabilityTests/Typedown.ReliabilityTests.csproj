@@ -55,6 +55,8 @@
     <!-- The Markdown file icon's icon files and registry values (todo 78). -->
     <Compile Include="../../Dev/Typedown.Core/Utilities/IconFile.cs" Link="Production/IconFile.cs" />
     <Compile Include="../../Dev/Typedown.Core/Enums/MarkdownFileIcon.cs" Link="Production/MarkdownFileIcon.cs" />
+    <!-- A start as administrator: handed to Explorer to start unelevated, or a notice (a reader's PC, 2026-12-21). -->
+    <Compile Include="../../Dev/Typedown.Core/Utilities/ElevatedStart.cs" Link="Production/ElevatedStart.cs" />
     <!-- LegacyEf: the EF Core model and migration earlier versions open the database with (the app reads and writes it
          through StorageDb now), to show a database goes from one to the other and back. -->
   </ItemGroup>

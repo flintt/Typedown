@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>पर्दैन, धन्यवाद</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} प्रशासकको रूपमा चलिरहेको छ, त्यसैले Windows ले यसमा फाइल वा वस्तुहरू तान्न दिँदैन।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>यसलाई बन्द गरेर सामान्य तरिकाले सुरु गर्नुहोस्। अर्को प्रोग्रामले खोलेको हो भने, त्यो प्रोग्राम प्रशासकको रूपमा चलिरहेको छ।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>यहाँ Windows ले हरेक प्रोग्राम प्रशासकको रूपमा चलाउँछ: प्रयोगकर्ता खाता नियन्त्रण खोल्नुहोस्, PC पुनः सुरु गर्नुहोस्, र भित्री Administrator को सट्टा आफ्नै खाताबाट साइन इन गर्नुहोस्।</value>
+  </data>
 </root>

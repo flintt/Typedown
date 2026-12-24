@@ -125,6 +125,9 @@ namespace Typedown
             StartupTiming.Reached("window made");
             window.Start();
             StartupTiming.Reached("window shown");
+            // Running as administrator (not handed to Explorer in Program.Main): said at once, with what to do - dragging
+            // files and items does not work in an elevated window.
+            Utilities.ElevatedLaunch.ShowNoticeAtStart(window.AppViewModel);
             // The runtime installed just now: the install window waited for the main window.
             WebViewInstallWindow.CloseKept();
             ListenPipe(window.DispatcherQueue);

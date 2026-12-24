@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>今はいい</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} は管理者として実行されているため、Windows によりファイルや項目をドラッグできません。</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>いったん閉じて、通常どおり起動してください。別のプログラムから開いた場合は、そのプログラムが管理者として実行されています。</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>この PC では Windows がすべてのプログラムを管理者として実行しています: ユーザー アカウント制御をオンにして PC を再起動し、組み込みの Administrator ではなくご自分のアカウントでサインインしてください。</value>
+  </data>
 </root>

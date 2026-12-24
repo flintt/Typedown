@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nee, bedankt</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} wordt uitgevoerd als administrator, dus Windows staat niet toe dat je er bestanden of items in sleept.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Sluit het en start het normaal. Als een ander programma het heeft geopend, wordt dat programma als administrator uitgevoerd.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows voert hier elk programma uit als administrator: zet Gebruikersaccountbeheer aan, start de pc opnieuw op en meld je aan met je eigen account in plaats van de ingebouwde Administrator.</value>
+  </data>
 </root>

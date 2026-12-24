@@ -1691,4 +1691,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>አይ፣ አመሰግናለሁ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} እንደ አስተዳዳሪ እየሠራ ነው፤ ስለዚህ Windows በውስጡ ፋይሎችን ወይም ንጥሎችን እንዲጎትቱ አይፈቅድም።</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ይዝጉት እና በመደበኛ ሁኔታ ያስጀምሩት። ሌላ ፕሮግራም ከፍቶት ከሆነ፣ ያ ፕሮግራም እንደ አስተዳዳሪ እየሠራ ነው።</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>እዚህ Windows እያንዳንዱን ፕሮግራም እንደ አስተዳዳሪ ያሂዳል፦ የተጠቃሚ መለያ ቁጥጥርን ያብሩ፣ ፒሲውን ዳግም ያስጀምሩ፣ እና ከተሠራው Administrator ይልቅ በራስዎ መለያ ይግቡ።</value>
+  </data>
 </root>

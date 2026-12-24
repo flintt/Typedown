@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nee dankie</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} loop as administrateur, daarom laat Windows jou nie toe om lêers of items daarin te sleep nie.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Maak dit toe en begin dit gewoonweg. As 'n ander program dit oopgemaak het, loop daardie program as administrateur.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows laat elke program hier as administrateur loop: skakel Gebruikersrekeningbeheer aan, herbegin die rekenaar en meld aan met jou eie rekening in plaas van die ingeboude Administrator.</value>
+  </data>
 </root>

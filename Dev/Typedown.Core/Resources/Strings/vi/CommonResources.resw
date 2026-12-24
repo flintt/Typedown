@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Không, cảm ơn</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} đang chạy với quyền quản trị viên, nên Windows không cho phép kéo tệp hoặc mục trong đó.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Hãy đóng và khởi động lại theo cách thông thường. Nếu một chương trình khác đã mở nó, chương trình đó đang chạy với quyền quản trị viên.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Ở đây Windows chạy mọi chương trình với quyền quản trị viên: hãy bật Kiểm soát Tài khoản Người dùng, khởi động lại máy tính và đăng nhập bằng tài khoản của bạn thay vì tài khoản Administrator tích hợp sẵn.</value>
+  </data>
 </root>

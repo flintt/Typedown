@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Не, благодаря</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} работи като администратор, затова Windows не позволява плъзгане на файлове или елементи в него.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Затворете го и го стартирайте нормално. Ако е отворен от друга програма, тази програма работи като администратор.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Тук Windows изпълнява всяка програма като администратор: включете Управлението на потребителските акаунти, рестартирайте компютъра и влезте със своя акаунт вместо с вградения Administrator.</value>
+  </data>
 </root>

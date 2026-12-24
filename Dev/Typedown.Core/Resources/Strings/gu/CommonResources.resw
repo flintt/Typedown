@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ના, આભાર</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} વ્યવસ્થાપક તરીકે ચાલી રહ્યું છે, તેથી Windows તેમાં ફાઇલો અથવા આઇટમ ખેંચવા દેતું નથી.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>તેને બંધ કરો અને સામાન્ય રીતે શરૂ કરો. જો બીજા પ્રોગ્રામે તેને ખોલ્યું હોય, તો તે પ્રોગ્રામ વ્યવસ્થાપક તરીકે ચાલી રહ્યો છે.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>અહીં Windows દરેક પ્રોગ્રામને વ્યવસ્થાપક તરીકે ચલાવે છે: વપરાશકર્તા એકાઉન્ટ નિયંત્રણ ચાલુ કરો, PC ફરી શરૂ કરો અને બિલ્ટ-ઇન Administratorને બદલે તમારા પોતાના એકાઉન્ટથી સાઇન ઇન કરો.</value>
+  </data>
 </root>

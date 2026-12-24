@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nei takk</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} keyrir sem kerfisstjóri, svo Windows leyfir ekki að draga skrár eða atriði í því.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Lokaðu því og ræstu það venjulega. Ef annað forrit opnaði það keyrir það forrit sem kerfisstjóri.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows keyrir hér öll forrit sem kerfisstjóri: kveiktu á stjórnun notandareikninga, endurræstu tölvuna og skráðu þig inn með eigin reikningi í stað innbyggða Administrator-reikningsins.</value>
+  </data>
 </root>

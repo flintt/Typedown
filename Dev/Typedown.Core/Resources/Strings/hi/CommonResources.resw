@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>नहीं, धन्यवाद</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} व्यवस्थापक के रूप में चल रहा है, इसलिए Windows इसमें फ़ाइलें या आइटम खींचने नहीं देता।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>इसे बंद करें और सामान्य तरीके से शुरू करें। अगर किसी दूसरे प्रोग्राम ने इसे खोला है, तो वह प्रोग्राम व्यवस्थापक के रूप में चल रहा है।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>यहाँ Windows हर प्रोग्राम को व्यवस्थापक के रूप में चलाता है: उपयोगकर्ता खाता नियंत्रण चालू करें, PC को पुनः प्रारंभ करें, और अंतर्निहित Administrator के बजाय अपने खाते से साइन इन करें।</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ନା, ଧନ୍ୟବାଦ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ପ୍ରଶାସକ ଭାବରେ ଚାଲୁଛି, ତେଣୁ Windows ଏଥିରେ ଫାଇଲ କିମ୍ବା ଆଇଟମ ଟାଣିବାକୁ ଦିଏ ନାହିଁ।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ଏହାକୁ ବନ୍ଦ କରି ସାଧାରଣ ଭାବରେ ଆରମ୍ଭ କରନ୍ତୁ। ଯଦି ଅନ୍ୟ ଏକ ପ୍ରୋଗ୍ରାମ ଏହାକୁ ଖୋଲିଛି, ସେହି ପ୍ରୋଗ୍ରାମ ପ୍ରଶାସକ ଭାବରେ ଚାଲୁଛି।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ଏଠାରେ Windows ପ୍ରତ୍ୟେକ ପ୍ରୋଗ୍ରାମକୁ ପ୍ରଶାସକ ଭାବରେ ଚଲାଏ: ଉପଯୋଗକର୍ତ୍ତା ଆକାଉଣ୍ଟ ନିୟନ୍ତ୍ରଣ ଚାଲୁ କରନ୍ତୁ, PC ପୁନଃଆରମ୍ଭ କରନ୍ତୁ, ଏବଂ ବିଲ୍ଟ-ଇନ Administrator ବଦଳରେ ନିଜ ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ।</value>
+  </data>
 </root>

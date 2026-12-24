@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nie, dziękuję</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} działa jako administrator, więc system Windows nie pozwala przeciągać w nim plików ani elementów.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Zamknij go i uruchom normalnie. Jeśli otworzył go inny program, ten program działa jako administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Tutaj Windows uruchamia każdy program jako administrator: włącz Kontrolę konta użytkownika, uruchom ponownie komputer i zaloguj się na własne konto zamiast wbudowanego konta Administrator.</value>
+  </data>
 </root>

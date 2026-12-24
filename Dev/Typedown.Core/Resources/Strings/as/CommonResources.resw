@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>নালাগে, ধন্যবাদ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} প্ৰশাসক হিচাপে চলি আছে, সেয়েহে Windows-এ ইয়াত ফাইল বা বস্তু টানিবলৈ নিদিয়ে।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ইয়াক বন্ধ কৰি সাধাৰণভাৱে আৰম্ভ কৰক। আন কোনো প্ৰগ্ৰামে ইয়াক খুলিছে যদি, সেই প্ৰগ্ৰামটো প্ৰশাসক হিচাপে চলি আছে।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ইয়াত Windows-এ প্ৰতিটো প্ৰগ্ৰাম প্ৰশাসক হিচাপে চলায়: ব্যৱহাৰকাৰী একাউণ্ট নিয়ন্ত্ৰণ অন কৰক, PC পুনৰাৰম্ভ কৰক আৰু অন্তৰ্নিৰ্মিত Administrator-ৰ সলনি নিজৰ একাউণ্টেৰে ছাইন ইন কৰক।</value>
+  </data>
 </root>

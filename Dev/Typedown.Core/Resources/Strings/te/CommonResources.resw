@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>వద్దు, ధన్యవాదాలు</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} నిర్వాహకుడిగా నడుస్తోంది, కాబట్టి Windows దీనిలో ఫైళ్లను లేదా అంశాలను లాగనివ్వదు.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>దీన్ని మూసివేసి మామూలుగా ప్రారంభించండి. వేరే ప్రోగ్రామ్ దీన్ని తెరిచి ఉంటే, ఆ ప్రోగ్రామ్ నిర్వాహకుడిగా నడుస్తోంది.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ఇక్కడ Windows ప్రతి ప్రోగ్రామ్‌ను నిర్వాహకుడిగా నడుపుతుంది: వినియోగదారు ఖాతా నియంత్రణను ఆన్ చేసి, PCని పునఃప్రారంభించి, అంతర్నిర్మిత Administrator బదులు మీ స్వంత ఖాతాతో సైన్ ఇన్ చేయండి.</value>
+  </data>
 </root>

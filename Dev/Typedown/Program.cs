@@ -29,6 +29,11 @@ namespace Typedown
             // native XAML dispatcher, a stack overflow) leaves no report at all. First-chance logging records
             // every exception as it is thrown, so the last lines of debug.log still say what happened.
             AppDomain.CurrentDomain.FirstChanceException += OnFirstChanceException;
+            // Started as administrator only to open files, by a program that runs as administrator (a search tool, a reader's PC
+            // 2026-12-21): Explorer is asked to open them, starting the app unelevated - an elevated window gets no drag and
+            // drop - and this process ends before it holds the single-instance mutex or shows anything. Before the WinRT
+            // wrappers: the shell's objects are plain COM.
+            if (Utilities.ElevatedLaunch.HandOverIfElevated()) return;
             // WinUI 3 with its own Main (DISABLE_XAML_GENERATED_MAIN): the WinRT object wrappers are set up first.
             WinRT.ComWrappersSupport.InitializeComWrappers();
             App.Launch();

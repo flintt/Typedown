@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ಬೇಡ, ಧನ್ಯವಾದಗಳು</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ನಿರ್ವಾಹಕರಾಗಿ ಚಾಲನೆಯಲ್ಲಿದೆ, ಆದ್ದರಿಂದ Windows ಇದರಲ್ಲಿ ಫೈಲ್‌ಗಳು ಅಥವಾ ಐಟಂಗಳನ್ನು ಎಳೆಯಲು ಬಿಡುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ಇದನ್ನು ಮುಚ್ಚಿ ಸಾಮಾನ್ಯವಾಗಿ ಪ್ರಾರಂಭಿಸಿ. ಬೇರೆ ಪ್ರೋಗ್ರಾಂ ಇದನ್ನು ತೆರೆದಿದ್ದರೆ, ಆ ಪ್ರೋಗ್ರಾಂ ನಿರ್ವಾಹಕರಾಗಿ ಚಾಲನೆಯಲ್ಲಿದೆ.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ಇಲ್ಲಿ Windows ಪ್ರತಿಯೊಂದು ಪ್ರೋಗ್ರಾಂ ಅನ್ನು ನಿರ್ವಾಹಕರಾಗಿ ಚಲಾಯಿಸುತ್ತದೆ: ಬಳಕೆದಾರ ಖಾತೆ ನಿಯಂತ್ರಣವನ್ನು ಆನ್ ಮಾಡಿ, PC ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ Administrator ಬದಲು ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.</value>
+  </data>
 </root>

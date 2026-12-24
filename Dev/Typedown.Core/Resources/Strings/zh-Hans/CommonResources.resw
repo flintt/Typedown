@@ -1708,4 +1708,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>不用了</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} 正以管理员身份运行，Windows 因此不允许在其中拖动文件或条目。</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>请关闭它，再正常启动。如果是别的程序打开了它，那个程序正以管理员身份运行。</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>这台电脑上 Windows 让所有程序都以管理员身份运行：请开启“用户帐户控制”并重启电脑，并用你自己的帐户登录，而不是内置的 Administrator。</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Tidak, terima kasih</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} sedang berjalan sebagai pentadbir, jadi Windows tidak membenarkan anda menyeret fail atau item di dalamnya.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Tutup dan mulakannya seperti biasa. Jika program lain yang membukanya, program itu sedang berjalan sebagai pentadbir.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Di sini Windows menjalankan setiap program sebagai pentadbir: hidupkan Kawalan Akaun Pengguna, mulakan semula PC dan daftar masuk dengan akaun anda sendiri, bukan Administrator terbina dalam.</value>
+  </data>
 </root>

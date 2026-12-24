@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nein danke</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} läuft als Administrator, daher lässt Windows darin kein Ziehen von Dateien oder Elementen zu.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Schließen Sie es und starten Sie es normal. Wurde es von einem anderen Programm geöffnet, läuft dieses Programm als Administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows führt hier jedes Programm als Administrator aus: Schalten Sie die Benutzerkontensteuerung ein, starten Sie den PC neu und melden Sie sich mit Ihrem eigenen Konto an statt mit dem integrierten Administrator.</value>
+  </data>
 </root>

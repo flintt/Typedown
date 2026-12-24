@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Hayır, teşekkürler</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} yönetici olarak çalışıyor; bu yüzden Windows içinde dosya veya öğe sürüklemenize izin vermiyor.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Kapatın ve normal şekilde başlatın. Başka bir program açtıysa, o program yönetici olarak çalışıyor.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows burada her programı yönetici olarak çalıştırıyor: Kullanıcı Hesabı Denetimi'ni açın, bilgisayarı yeniden başlatın ve yerleşik Administrator yerine kendi hesabınızla oturum açın.</value>
+  </data>
 </root>

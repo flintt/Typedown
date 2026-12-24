@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Kāo, kia ora</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>Kei te rere a {0} hei kaiwhakahaere, nā reira kāore a Windows e tuku kia tōia ngā kōnae, ngā tūemi rānei ki roto.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Katia, ka tīmata anō i te ara noa. Mēnā nā tētahi atu hōtaka i whakatuwhera, kei te rere taua hōtaka hei kaiwhakahaere.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>I konei ka whakahaerehia e Windows ia hōtaka hei kaiwhakahaere: whakakāngia te Mana Pūkete Kaiwhakamahi, tīmata anō i te rorohiko, ka takiuru mā tō ake pūkete, kaua mā te Administrator ā-roto.</value>
+  </data>
 </root>

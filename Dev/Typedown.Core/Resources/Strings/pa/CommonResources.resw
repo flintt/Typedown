@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ਨਹੀਂ, ਧੰਨਵਾਦ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚੱਲ ਰਿਹਾ ਹੈ, ਇਸ ਲਈ Windows ਇਸ ਵਿੱਚ ਫ਼ਾਈਲਾਂ ਜਾਂ ਆਈਟਮਾਂ ਨੂੰ ਖਿੱਚਣ ਨਹੀਂ ਦਿੰਦਾ।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ਇਸਨੂੰ ਬੰਦ ਕਰੋ ਅਤੇ ਆਮ ਤਰੀਕੇ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ। ਜੇ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਇਸਨੂੰ ਖੋਲ੍ਹਿਆ ਹੈ, ਤਾਂ ਉਹ ਪ੍ਰੋਗਰਾਮ ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚੱਲ ਰਿਹਾ ਹੈ।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ਇੱਥੇ Windows ਹਰ ਪ੍ਰੋਗਰਾਮ ਨੂੰ ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚਲਾਉਂਦਾ ਹੈ: ਉਪਭੋਗਤਾ ਖਾਤਾ ਨਿਯੰਤਰਣ ਚਾਲੂ ਕਰੋ, PC ਮੁੜ-ਚਾਲੂ ਕਰੋ, ਅਤੇ ਬਿਲਟ-ਇਨ Administrator ਦੀ ਥਾਂ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</value>
+  </data>
 </root>

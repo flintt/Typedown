@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>نخیر، تشکر</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} با دسترسی مدیر اجرا می‌شود، به همین خاطر Windows اجازه نمی‌دهد در آن فایل یا مورد را بکشید.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>آن را ببندید و به‌طور عادی آغاز کنید. اگر برنامهٔ دیگری آن را باز کرده، آن برنامه با دسترسی مدیر اجرا می‌شود.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>اینجا Windows همهٔ برنامه‌ها را با دسترسی مدیر اجرا می‌کند: کنترول حساب کاربر را روشن کنید، کمپیوتر را دوباره آغاز کنید و به‌جای Administrator داخلی با حساب خود وارد شوید.</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ei, aitäh</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} töötab administraatorina, seega Windows ei luba selles faile ega üksusi lohistada.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Sulgege see ja käivitage tavapäraselt. Kui selle avas mõni teine programm, töötab see programm administraatorina.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows käitab siin kõiki programme administraatorina: lülitage sisse kasutajakonto kontroll, taaskäivitage arvuti ja logige sisse oma kontoga, mitte sisseehitatud Administratori kontoga.</value>
+  </data>
 </root>

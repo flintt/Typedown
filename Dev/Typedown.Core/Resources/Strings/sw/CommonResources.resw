@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Hapana, asante</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} inaendeshwa kama msimamizi, kwa hivyo Windows haikuruhusu kuburuta faili au vipengee ndani yake.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Ifunge na uianzishe kwa kawaida. Ikiwa programu nyingine iliifungua, programu hiyo inaendeshwa kama msimamizi.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Hapa Windows huendesha kila programu kama msimamizi: washa Udhibiti wa Akaunti ya Mtumiaji, anzisha upya Kompyuta, na uingie kwa akaunti yako badala ya Administrator iliyojengewa ndani.</value>
+  </data>
 </root>

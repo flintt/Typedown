@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>No, grazie</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} è in esecuzione come amministratore, quindi Windows non consente di trascinarvi file o elementi.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Chiudilo e avvialo normalmente. Se è stato aperto da un altro programma, quel programma è in esecuzione come amministratore.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Qui Windows esegue ogni programma come amministratore: attiva il Controllo dell'account utente, riavvia il PC e accedi con il tuo account invece che con l'Administrator predefinito.</value>
+  </data>
 </root>

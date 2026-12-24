@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ez, eskerrik asko</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} administratzaile gisa exekutatzen ari da; beraz, Windows-ek ez du uzten bertan fitxategiak edo elementuak arrastatzen.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Itxi eta abiarazi modu arruntean. Beste programa batek ireki badu, programa hori administratzaile gisa exekutatzen ari da.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Hemen Windows-ek programa guztiak administratzaile gisa exekutatzen ditu: aktibatu Erabiltzaile-kontuen kontrola, berrabiarazi ordenagailua eta hasi saioa zure kontuarekin, ez integratutako Administrator kontuarekin.</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>नको, धन्यवाद</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} प्रशासक म्हणून चालू आहे, त्यामुळे Windows त्यात फाइल्स किंवा आयटम ओढू देत नाही.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ते बंद करा आणि नेहमीप्रमाणे सुरू करा. दुसऱ्या प्रोग्रामने ते उघडले असल्यास, तो प्रोग्राम प्रशासक म्हणून चालू आहे.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>येथे Windows प्रत्येक प्रोग्राम प्रशासक म्हणून चालवते: वापरकर्ता खाते नियंत्रण चालू करा, PC रीस्टार्ट करा आणि अंगभूत Administrator ऐवजी तुमच्या स्वतःच्या खात्याने साइन इन करा.</value>
+  </data>
 </root>

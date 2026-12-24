@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ոչ, շնորհակալություն</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0}-ն աշխատում է որպես ադմինիստրատոր, ուստի Windows-ը թույլ չի տալիս դրանում ֆայլեր կամ տարրեր քաշել։</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Փակեք այն և գործարկեք սովորական եղանակով։ Եթե այն բացել է մեկ այլ ծրագիր, այդ ծրագիրն աշխատում է որպես ադմինիստրատոր։</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Այստեղ Windows-ը բոլոր ծրագրերը գործարկում է որպես ադմինիստրատոր. միացրեք Օգտատիրոջ հաշվի վերահսկումը, վերագործարկեք համակարգիչը և մուտք գործեք ձեր սեփական հաշվով՝ ներկառուցված Administrator-ի փոխարեն։</value>
+  </data>
 </root>

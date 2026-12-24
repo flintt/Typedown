@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>വേണ്ട, നന്ദി</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} അഡ്മിനിസ്ട്രേറ്ററായി പ്രവർത്തിക്കുന്നു, അതിനാൽ Windows ഇതിൽ ഫയലുകളോ ഇനങ്ങളോ വലിച്ചിടാൻ അനുവദിക്കുന്നില്ല.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ഇത് അടച്ച് സാധാരണ പോലെ ആരംഭിക്കുക. മറ്റൊരു പ്രോഗ്രാം ഇത് തുറന്നതാണെങ്കിൽ, ആ പ്രോഗ്രാം അഡ്മിനിസ്ട്രേറ്ററായി പ്രവർത്തിക്കുന്നു.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ഇവിടെ Windows എല്ലാ പ്രോഗ്രാമുകളും അഡ്മിനിസ്ട്രേറ്ററായി പ്രവർത്തിപ്പിക്കുന്നു: ഉപയോക്തൃ അക്കൗണ്ട് നിയന്ത്രണം ഓണാക്കുക, PC പുനരാരംഭിക്കുക, ബിൽറ്റ്-ഇൻ Administrator-ന് പകരം നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യുക.</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ne, ačiū</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} veikia administratoriaus teisėmis, todėl Windows neleidžia jame vilkti failų ar elementų.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Uždarykite ir paleiskite įprastai. Jei jį atidarė kita programa, ta programa veikia administratoriaus teisėmis.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Čia Windows visas programas vykdo administratoriaus teisėmis: įjunkite vartotojo abonemento valdymą, paleiskite kompiuterį iš naujo ir prisijunkite savo paskyra, o ne integruota Administrator paskyra.</value>
+  </data>
 </root>

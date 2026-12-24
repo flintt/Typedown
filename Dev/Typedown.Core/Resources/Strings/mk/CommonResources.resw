@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Не, благодарам</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} работи како администратор, па Windows не дозволува влечење датотеки или ставки во него.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Затворете го и стартувајте го вообичаено. Ако го отворила друга програма, таа програма работи како администратор.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows тука ги извршува сите програми како администратор: вклучете ја Контролата на кориснички сметки, рестартирајте го компјутерот и најавете се со своја сметка наместо со вградениот Administrator.</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Жоқ, рақмет</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} әкімші ретінде іске қосылған, сондықтан Windows онда файлдарды не элементтерді сүйреуге мүмкіндік бермейді.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Оны жауып, әдеттегідей іске қосыңыз. Егер оны басқа бағдарлама ашса, сол бағдарлама әкімші ретінде жұмыс істеп тұр.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Мұнда Windows барлық бағдарламаны әкімші ретінде іске қосады: Пайдаланушы тіркелгісін басқаруды қосып, компьютерді қайта іске қосыңыз және кірістірілген Administrator орнына өз тіркелгіңізбен кіріңіз.</value>
+  </data>
 </root>

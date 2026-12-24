@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>לא, תודה</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} פועל כמנהל מערכת, ולכן Windows אינו מאפשר לגרור בו קבצים או פריטים.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>סגור אותו והפעל אותו כרגיל. אם תוכנית אחרת פתחה אותו, אותה תוכנית פועלת כמנהל מערכת.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>כאן Windows מפעיל כל תוכנית כמנהל מערכת: הפעל את בקרת חשבון משתמש, הפעל מחדש את המחשב והיכנס עם החשבון שלך במקום חשבון Administrator המובנה.</value>
+  </data>
 </root>

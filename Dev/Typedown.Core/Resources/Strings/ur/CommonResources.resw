@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>نہیں، شکریہ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ایڈمنسٹریٹر کے طور پر چل رہا ہے، اس لیے Windows اس میں فائلیں یا آئٹمز گھسیٹنے نہیں دیتا۔</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>اسے بند کریں اور معمول کے مطابق شروع کریں۔ اگر کسی دوسرے پروگرام نے اسے کھولا ہے تو وہ پروگرام ایڈمنسٹریٹر کے طور پر چل رہا ہے۔</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>یہاں Windows ہر پروگرام کو ایڈمنسٹریٹر کے طور پر چلاتا ہے: صارف اکاؤنٹ کنٹرول آن کریں، PC دوبارہ شروع کریں، اور بلٹ اِن Administrator کے بجائے اپنے اکاؤنٹ سے سائن اِن کریں۔</value>
+  </data>
 </root>

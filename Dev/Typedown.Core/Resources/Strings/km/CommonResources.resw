@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ទេ អរគុណ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} កំពុងដំណើរការជាអ្នកគ្រប់គ្រង ដូច្នេះ Windows មិនអនុញ្ញាតឱ្យអូសឯកសារ ឬធាតុនៅក្នុងវាទេ។</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>បិទវា ហើយបើកវាឡើងវិញតាមធម្មតា។ ប្រសិនបើកម្មវិធីផ្សេងបានបើកវា កម្មវិធីនោះកំពុងដំណើរការជាអ្នកគ្រប់គ្រង។</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>នៅទីនេះ Windows ដំណើរការគ្រប់កម្មវិធីជាអ្នកគ្រប់គ្រង៖ បើកការត្រួតពិនិត្យគណនីអ្នកប្រើ ចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញ ហើយចូលដោយប្រើគណនីផ្ទាល់ខ្លួនរបស់អ្នក ជំនួសឱ្យ Administrator ដែលមានស្រាប់។</value>
+  </data>
 </root>

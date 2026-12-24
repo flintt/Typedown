@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>No, gràcies</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} s'executa com a administrador, per això Windows no permet arrossegar-hi fitxers ni elements.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Tanqueu-lo i inicieu-lo normalment. Si l'ha obert un altre programa, aquest programa s'executa com a administrador.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Aquí Windows executa tots els programes com a administrador: activeu el Control de comptes d'usuari, reinicieu l'ordinador i inicieu la sessió amb el vostre compte en lloc de l'Administrador integrat.</value>
+  </data>
 </root>

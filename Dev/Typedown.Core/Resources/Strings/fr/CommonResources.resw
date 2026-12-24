@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Non merci</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} s'exécute en tant qu'administrateur : Windows n'y permet donc pas de faire glisser des fichiers ou des éléments.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Fermez-le et démarrez-le normalement. S'il a été ouvert par un autre programme, ce programme s'exécute en tant qu'administrateur.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Ici, Windows exécute tous les programmes en tant qu'administrateur : activez le Contrôle de compte d'utilisateur, redémarrez le PC et connectez-vous avec votre propre compte plutôt qu'avec l'Administrateur intégré.</value>
+  </data>
 </root>

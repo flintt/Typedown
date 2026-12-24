@@ -1856,4 +1856,16 @@
     <value>No thanks</value>
     <comment>升级后首次打开的卡片/不用了</comment>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} is running as administrator, so Windows does not let you drag files or items in it.</value>
+    <comment>以管理员身份运行时启动后的提示/{0} 是应用名；后面接 ElevatedNotice.Started 或 .System</comment>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Close it and start it normally. If another program opened it, that program is running as administrator.</value>
+    <comment>以管理员身份运行的提示/怎么办：关掉后正常启动；若是别的程序打开的，那个程序在以管理员身份运行</comment>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows runs every program as administrator here: turn on User Account Control and restart the PC, and sign in with your own account rather than the built-in Administrator.</value>
+    <comment>以管理员身份运行的提示/整台电脑都以管理员运行（UAC 关闭、开启后未重启、内置 Administrator 账户）时怎么办</comment>
+  </data>
 </root>

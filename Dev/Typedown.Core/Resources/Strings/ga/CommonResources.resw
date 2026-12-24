@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ní raibh maith agat</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>Tá {0} ag rith mar riarthóir, mar sin ní ligeann Windows duit comhaid ná míreanna a tharraingt ann.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Dún é agus tosaigh é mar is gnáth. Má d'oscail ríomhchlár eile é, tá an ríomhchlár sin ag rith mar riarthóir.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Ritheann Windows gach ríomhchlár mar riarthóir anseo: cas air Rialú Cuntais Úsáideora, atosaigh an ríomhaire agus sínigh isteach le do chuntas féin seachas an Administrator ionsuite.</value>
+  </data>
 </root>

@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Jo, faleminderit</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} po ekzekutohet si administrator, prandaj Windows nuk lejon të tërhiqen skedarë ose elemente në të.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Mbylleni dhe nisni normalisht. Nëse e ka hapur një program tjetër, ai program po ekzekutohet si administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Këtu Windows i ekzekuton të gjitha programet si administrator: aktivizoni Kontrollin e llogarisë së përdoruesit, rinisni kompjuterin dhe hyni me llogarinë tuaj në vend të Administrator-it të integruar.</value>
+  </data>
 </root>

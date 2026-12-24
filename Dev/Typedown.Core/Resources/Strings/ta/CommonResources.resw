@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>வேண்டாம், நன்றி</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} நிர்வாகியாக இயங்குகிறது, அதனால் Windows இதில் கோப்புகளையோ உருப்படிகளையோ இழுக்க அனுமதிக்காது.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>இதை மூடிவிட்டு வழக்கம்போல் தொடங்குங்கள். வேறொரு நிரல் இதைத் திறந்திருந்தால், அந்த நிரல் நிர்வாகியாக இயங்குகிறது.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>இங்கே Windows ஒவ்வொரு நிரலையும் நிர்வாகியாக இயக்குகிறது: பயனர் கணக்குக் கட்டுப்பாட்டை இயக்கி, PC-ஐ மீண்டும் தொடங்கி, உள்ளமைந்த Administrator-க்குப் பதிலாக உங்கள் சொந்தக் கணக்கில் உள்நுழையுங்கள்.</value>
+  </data>
 </root>

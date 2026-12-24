@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Le, grazzi</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} qed jaħdem bħala amministratur, għalhekk Windows ma jħallikx tkaxkar fajls jew oġġetti fih.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Agħlqu u ibdih b'mod normali. Jekk programm ieħor fetħu, dak il-programm qed jaħdem bħala amministratur.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Hawn Windows iħaddem kull programm bħala amministratur: ixgħel il-Kontroll tal-Kont tal-Utent, erġa' ibda l-PC u idħol bil-kont tiegħek minflok l-Administrator integrat.</value>
+  </data>
 </root>

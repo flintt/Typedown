@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Ne, hvala</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} radi kao administrator pa Windows u njemu ne dopušta povlačenje datoteka ni stavki.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Zatvorite ga i pokrenite na uobičajeni način. Ako ga je otvorio neki drugi program, taj program radi kao administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows ovdje pokreće sve programe kao administrator: uključite Kontrolu korisničkog računa, ponovno pokrenite računalo i prijavite se vlastitim računom umjesto ugrađenog računa Administrator.</value>
+  </data>
 </root>

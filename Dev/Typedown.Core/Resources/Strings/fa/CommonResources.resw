@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>نه، ممنون</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} با دسترسی سرپرست اجرا می‌شود، به همین دلیل Windows اجازه نمی‌دهد در آن فایل یا مورد بکشید.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>آن را ببندید و به‌طور عادی اجرا کنید. اگر برنامهٔ دیگری آن را باز کرده، آن برنامه با دسترسی سرپرست اجرا می‌شود.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>اینجا Windows همهٔ برنامه‌ها را با دسترسی سرپرست اجرا می‌کند: کنترل حساب کاربری را روشن کنید، رایانه را دوباره راه‌اندازی کنید و به‌جای Administrator داخلی با حساب خودتان وارد شوید.</value>
+  </data>
 </root>

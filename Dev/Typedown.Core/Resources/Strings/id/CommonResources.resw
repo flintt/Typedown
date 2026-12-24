@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Tidak, terima kasih</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} berjalan sebagai administrator, sehingga Windows tidak mengizinkan Anda menyeret file atau item di dalamnya.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Tutup lalu mulai dengan cara biasa. Jika program lain yang membukanya, program tersebut berjalan sebagai administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Di sini Windows menjalankan setiap program sebagai administrator: aktifkan Kontrol Akun Pengguna, mulai ulang PC, dan masuk dengan akun Anda sendiri, bukan Administrator bawaan.</value>
+  </data>
 </root>

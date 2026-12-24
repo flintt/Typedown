@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>ບໍ່, ຂອບໃຈ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ກຳລັງເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ, ສະນັ້ນ Windows ບໍ່ອະນຸຍາດໃຫ້ລາກໄຟລ໌ ຫຼື ລາຍການໃນມັນ.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>ປິດມັນແລ້ວເປີດໃໝ່ຕາມປົກກະຕິ. ຖ້າໂປຣແກຣມອື່ນເປັນຜູ້ເປີດ, ໂປຣແກຣມນັ້ນກຳລັງເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>ຢູ່ນີ້ Windows ເຮັດໃຫ້ທຸກໂປຣແກຣມເຮັດວຽກໃນຖານະຜູ້ເບິ່ງແຍງລະບົບ: ເປີດການຄວບຄຸມບັນຊີຜູ້ໃຊ້, ຣີສະຕາດ PC ແລະ ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີຂອງທ່ານເອງແທນ Administrator ທີ່ມີມາໃນຕົວ.</value>
+  </data>
 </root>

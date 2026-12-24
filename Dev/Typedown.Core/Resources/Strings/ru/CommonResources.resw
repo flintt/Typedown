@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Нет, спасибо</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} запущен от имени администратора, поэтому Windows не позволяет перетаскивать в нём файлы и элементы.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Закройте его и запустите обычным способом. Если его открыла другая программа, эта программа запущена от имени администратора.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Здесь Windows запускает все программы от имени администратора: включите контроль учётных записей, перезагрузите компьютер и войдите под своей учётной записью, а не встроенной Administrator.</value>
+  </data>
 </root>

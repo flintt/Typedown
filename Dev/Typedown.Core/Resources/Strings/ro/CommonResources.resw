@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nu, mulțumesc</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} rulează ca administrator, așa că Windows nu permite tragerea fișierelor sau a elementelor în el.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Închideți-l și porniți-l normal. Dacă l-a deschis alt program, acel program rulează ca administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Aici Windows rulează orice program ca administrator: activați Controlul contului de utilizator, reporniți PC-ul și conectați-vă cu propriul cont în locul contului Administrator încorporat.</value>
+  </data>
 </root>

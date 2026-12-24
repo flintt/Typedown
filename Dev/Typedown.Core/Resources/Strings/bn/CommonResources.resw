@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>না, ধন্যবাদ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} প্রশাসক হিসেবে চলছে, তাই Windows এতে ফাইল বা আইটেম টেনে আনতে দেয় না।</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>এটি বন্ধ করে স্বাভাবিকভাবে চালু করুন। অন্য কোনো প্রোগ্রাম এটি খুলে থাকলে, সেই প্রোগ্রামটি প্রশাসক হিসেবে চলছে।</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>এখানে Windows প্রতিটি প্রোগ্রাম প্রশাসক হিসেবে চালায়: ব্যবহারকারী অ্যাকাউন্ট নিয়ন্ত্রণ চালু করুন, PC পুনরায় চালু করুন এবং অন্তর্নির্মিত Administrator-এর বদলে নিজের অ্যাকাউন্টে সাইন ইন করুন।</value>
+  </data>
 </root>

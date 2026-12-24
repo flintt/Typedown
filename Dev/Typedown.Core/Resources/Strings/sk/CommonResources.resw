@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nie, ďakujem</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} je spustený ako správca, preto v ňom Windows nedovolí presúvať súbory ani položky.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Zatvorte ho a spustite ho normálne. Ak ho otvoril iný program, tento program je spustený ako správca.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows tu spúšťa všetky programy ako správca: zapnite Kontrolu používateľských kont, reštartujte počítač a prihláste sa vlastným kontom namiesto vstavaného konta Administrator.</value>
+  </data>
 </root>

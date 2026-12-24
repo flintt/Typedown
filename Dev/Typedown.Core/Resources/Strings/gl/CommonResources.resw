@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Non, grazas</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} estase a executar como administrador, polo que Windows non permite arrastrar ficheiros nin elementos nel.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Péchao e iníciao normalmente. Se o abriu outro programa, ese programa estase a executar como administrador.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Aquí Windows executa todos os programas como administrador: activa o Control de contas de usuario, reinicia o PC e inicia sesión coa túa propia conta no canto da conta Administrador integrada.</value>
+  </data>
 </root>

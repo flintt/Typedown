@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>არა, გმადლობთ</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} ადმინისტრატორის სახით მუშაობს, ამიტომ Windows არ გაძლევთ მასში ფაილების ან ელემენტების გადათრევის საშუალებას.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>დახურეთ და ჩვეულებრივად გაუშვით. თუ ის სხვა პროგრამამ გახსნა, ის პროგრამა ადმინისტრატორის სახით მუშაობს.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>აქ Windows ყველა პროგრამას ადმინისტრატორის სახით უშვებს: ჩართეთ მომხმარებლის ანგარიშის კონტროლი, გადატვირთეთ კომპიუტერი და შედით საკუთარი ანგარიშით ჩაშენებული Administrator-ის ნაცვლად.</value>
+  </data>
 </root>

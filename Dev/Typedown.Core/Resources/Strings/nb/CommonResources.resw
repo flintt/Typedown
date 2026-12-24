@@ -1692,4 +1692,13 @@
   <data name="WhatsNewCard.Dismiss" xml:space="preserve">
     <value>Nei takk</value>
   </data>
+  <data name="ElevatedNotice" xml:space="preserve">
+    <value>{0} kjører som administrator, så Windows lar deg ikke dra filer eller elementer i det.</value>
+  </data>
+  <data name="ElevatedNotice.Started" xml:space="preserve">
+    <value>Lukk det og start det på vanlig måte. Hvis et annet program åpnet det, kjører det programmet som administrator.</value>
+  </data>
+  <data name="ElevatedNotice.System" xml:space="preserve">
+    <value>Windows kjører her alle programmer som administrator: Slå på Brukerkontokontroll, start PC-en på nytt, og logg på med din egen konto i stedet for den innebygde Administrator-kontoen.</value>
+  </data>
 </root>
