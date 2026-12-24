@@ -45,12 +45,28 @@ namespace Typedown.Core.Controls.SidePanelControls.Pages
 
         // Free space under the last row, inside the scrolling (the user, 2026-12-22, 87): a long list filled the pane to
         // its end and left nowhere for a right-click on the folder itself. TreeView passes no Padding to its list, so the
-        // list in its template ("ListControl") is given it.
+        // list in its template ("ListControl") is given it. The side pane's Files tab makes this page while the pane
+        // itself loads (LeftPane.OnTabsLoaded), so the tree is loaded before its first layout and its template is not
+        // there yet: it is applied here, and the space was never set without that (E2E FT20, 1 px under the last row).
         private void KeepFreeSpaceUnderTree()
         {
             var list = FindListControl(TreeView);
+            var applied = false;
+            if (list == null && (applied = TreeView.ApplyTemplate())) list = FindListControl(TreeView);
             if (list != null) list.Padding = new Thickness(list.Padding.Left, list.Padding.Top, list.Padding.Right, 56);
-            Log.Debug($"tree: free space under the rows {(list != null ? "kept" : "not set (no list in the template)")}");
+            else
+            {
+                // Still none: once the tree has been laid out (its template is there by then).
+                TreeView.SizeChanged -= KeepFreeSpaceOnceLaidOut;
+                TreeView.SizeChanged += KeepFreeSpaceOnceLaidOut;
+            }
+            Log.Debug($"tree: free space under the rows {(list != null ? "kept" : "not set (no list in the template)")}{(applied ? ", its template applied first" : "")}");
+        }
+
+        private void KeepFreeSpaceOnceLaidOut(object sender, SizeChangedEventArgs e)
+        {
+            TreeView.SizeChanged -= KeepFreeSpaceOnceLaidOut;
+            KeepFreeSpaceUnderTree();
         }
 
         private static ListViewBase FindListControl(DependencyObject root)
