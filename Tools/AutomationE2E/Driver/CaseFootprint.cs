@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Typedown.Automation;
 
 /// <summary>
 /// What the test host holds before and after each case: its private memory and its processes' (the WebView2 renderer's
@@ -66,5 +68,36 @@ internal static partial class Program
                 notes.Add($"left open by this case: {after.Windows - before.Windows} window(s) more; {left.Count} document(s): " + string.Join(", ", left.Select(d => d.Name + (d.Saved ? "" : " (unsaved)"))));
         }
         return new JObject { ["before"] = before?.ToJson(), ["after"] = after?.ToJson() };
+    }
+
+    /// <summary>
+    /// What a case left unsaved, let go once its footprint is taken (test.document.discard), so the cases after it do not
+    /// meet it: DS02 took MK05's untitled document for a tab its drop had made, and C01 never reached its last part while
+    /// any was left. In the runs of 2026-12 some 80 cases left one, most of them never closing what they type into; each
+    /// is still named in its own notes ("left open by this case", the footprint taken before this). A dialog left open is
+    /// closed first, as before each case. A minute at most; nothing here fails the case.
+    /// </summary>
+    private static async Task LetGoOfUnsaved(Footprint? after, List<string> notes)
+    {
+        var unsaved = after?.Documents.Where(d => !d.Saved).ToList();
+        if (unsaved == null || unsaved.Count == 0) return;
+        var clock = Stopwatch.StartNew();
+        var gone = new List<string>();
+        var left = new List<string>();
+        try
+        {
+            using var c = await Session("e2e let go").WaitAsync(TimeSpan.FromSeconds(5));
+            try { await c.Call("test.dialogs.dismiss").WaitAsync(TimeSpan.FromSeconds(10)); } catch (Exception) { }
+            foreach (var d in unsaved)
+            {
+                if (clock.Elapsed > TimeSpan.FromSeconds(60)) { left.Add($"{d.Name}: no time left"); continue; }
+                try { await c.Call("test.document.discard", new { documentId = d.Id }).WaitAsync(TimeSpan.FromSeconds(20)); gone.Add(d.Name); }
+                catch (JsonRpcRemoteException e) when ((string?)e.ErrorData?["kind"] == "document_not_found") { }
+                catch (Exception e) { left.Add($"{d.Name}: {e.Message.Split('\n')[0]}"); }
+            }
+        }
+        catch (Exception e) { left.Add("no session: " + e.Message.Split('\n')[0]); }
+        notes.Add($"unsaved documents let go after the case: {gone.Count} ({string.Join(", ", gone)}) in {clock.ElapsedMilliseconds} ms"
+            + (left.Count > 0 ? "; not: " + string.Join("; ", left) : ""));
     }
 }

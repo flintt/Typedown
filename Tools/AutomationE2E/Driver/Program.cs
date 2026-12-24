@@ -663,7 +663,9 @@ internal static partial class Program
             await run;
             QueuedWorkThatThrew(notes);
             var ms = watch.ElapsedMilliseconds;
-            var footprint = NoteFootprint(before, await TakeFootprint(), notes);
+            var after = await TakeFootprint();
+            var footprint = NoteFootprint(before, after, notes);
+            await LetGoOfUnsaved(after, notes);
             results.Add(new JObject { ["name"] = name, ["passed"] = true, ["ms"] = ms, ["notes"] = new JArray(notes), ["footprint"] = footprint });
             WritePartialResult();
         }
@@ -684,7 +686,10 @@ internal static partial class Program
             }
             QueuedWorkThatThrew(notes);
             var ms = watch.ElapsedMilliseconds;
-            var footprint = NoteFootprint(before, await TakeFootprint(), notes);
+            var after = await TakeFootprint();
+            var footprint = NoteFootprint(before, after, notes);
+            // Not after a case still running (a timeout): what it holds may be what it is stuck on.
+            if (!(e is TimeoutException || e is CaseFailed && e.Message.Contains("did not finish"))) await LetGoOfUnsaved(after, notes);
             results.Add(new JObject { ["name"] = name, ["passed"] = false, ["ms"] = ms, ["error"] = e is CaseFailed ? e.Message : e.ToString(), ["notes"] = new JArray(notes), ["footprint"] = footprint });
             WritePartialResult();
         }
