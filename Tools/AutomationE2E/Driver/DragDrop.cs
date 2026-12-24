@@ -93,30 +93,44 @@ internal static partial class Program
         var dragging = false;
         try
         {
-            // The window on screen first (it was given a fixed 600 ms), and it under the point pressed: put on top again when
-            // another window is there, and that window named when the drag does not start.
+            // The window on screen first (it was given a fixed 600 ms), and pressed where nothing is over it: another window
+            // there is named (the driver's log, and the failure), the source window put on top again, and when that window
+            // stays over the point, a point of the source window it leaves free is pressed. At DS15's failure (job 1583) the
+            // source window had come up not on top and under the test window, which a side bar drag had just brought to the
+            // front - Windows keeps a window of a process without the foreground from going over the foreground window - and
+            // the test window covers the corner of it pressed; put on top again it stayed under there on one PC (job 1582).
             if (await Task.WhenAny(shown.Task, Task.Delay(10000)) != shown.Task) throw new CaseFailed("the drag did not start: its source window did not show within 10 s");
             var handle = await shown.Task;
             await Task.Delay(300);
-            SetCursorPos(50, 50);
-            var under = WindowOverDragSource(50, 50, handle);
+            var press = (x: 50, y: 50);
+            var under = WindowOverDragSource(press.x, press.y, handle);
             if (under != null)
             {
-                // Said in the driver's log too when the drag then starts: which window was found over the source window.
-                Console.Error.WriteLine($"{currentCase}: the drag's source window was under {under}; put on top again (the windows there from the top: {WindowsAt(50, 50, handle)})");
+                Console.Error.WriteLine($"{currentCase}: the drag's source window was under {under} at {press.x},{press.y}; put on top again (the windows there from the top: {WindowsAt(press.x, press.y, handle)})");
                 DdSetWindowPos(handle, new IntPtr(-1) /* HWND_TOPMOST */, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040 /* no size, no move, no activate, show */);
                 await Task.Delay(200);
-                under = WindowOverDragSource(50, 50, handle) is { } still ? still : under + ", put under the source window";
+                if (WindowOverDragSource(press.x, press.y, handle) is { } still)
+                {
+                    under = still;
+                    if (FreePointOf(handle) is { } free)
+                    {
+                        Console.Error.WriteLine($"{currentCase}: still under it; pressed at {free.x},{free.y} instead, nothing over the source window there");
+                        press = free;
+                        under = null;
+                    }
+                }
+                else under = null;
             }
+            SetCursorPos(press.x, press.y);
             await Task.Delay(100);
             Send(new INPUT { type = 0, u = new InputUnion { mi = new MOUSEINPUT { dwFlags = 0x0002 } } });
             pressed = true;
             if (await Task.WhenAny(started.Task, Task.Delay(3000)) != started.Task)
-                throw new CaseFailed("the drag did not start" + (under != null ? $" (at the point pressed: {under}; the windows there from the top: {WindowsAt(50, 50, handle)})" : ""));
+                throw new CaseFailed($"the drag did not start (pressed at {press.x},{press.y}" + (under != null ? $", under {under}; the windows there from the top: {WindowsAt(press.x, press.y, handle)})" : ")"));
             dragging = true;
             await Task.Delay(200);
             // To the point in steps, a real move each (OLE follows the mouse, not the cursor's position).
-            var from = (x: 50, y: 50);
+            var from = press;
             for (var p = 0; p < path.Length; p++)
             {
                 var to = path[p];
@@ -150,6 +164,16 @@ internal static partial class Program
 
     [DllImport("user32.dll", EntryPoint = "SetWindowPos")] private static extern bool DdSetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int DdGetWindowLong(IntPtr window, int index);
+
+    /// <summary>A point of the drag's source window no other window is over (a grid 8 px apart), or null.</summary>
+    private static (int x, int y)? FreePointOf(IntPtr source)
+    {
+        if (!GetWindowRect(source, out var r)) return null;
+        for (var y = r.Top + 4; y < r.Bottom - 3; y += 8)
+            for (var x = r.Left + 4; x < r.Right - 3; x += 8)
+                if (WindowOverDragSource(x, y, source) == null) return (x, y);
+        return null;
+    }
 
     /// <summary>
     /// The windows of the desktop over a point, from the top down to the drag's source window (at most eight): class,
