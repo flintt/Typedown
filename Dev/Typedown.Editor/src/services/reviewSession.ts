@@ -35,6 +35,12 @@ export interface ReviewPayload {
     fallback?: RevisionSource | null
     /** The words the page shows, in the interface's language. */
     labels?: ReviewLabels
+    /**
+     * A read-only comparison of two texts (a tab of the host's that shows one text against another, in reading mode),
+     * not a document in review: nothing is reported back as revisions - the host keeps none, and the texts are nobody's
+     * edits - and where next and previous went, and how many differences there are, is told instead (ReviewPosition).
+     */
+    compare?: boolean
 }
 
 /** The page's words from the host, in the interface's language. */
@@ -102,11 +108,13 @@ interface State {
     baselineChanged: boolean
     outcomes: ReviewOutcome[]
     labels: ReviewLabels & { accept: string, reject: string, you: string }
+    /** A read-only comparison (ReviewPayload.compare). */
+    compare: boolean
 }
 
 const state: State = {
     on: false, view: 'markup', filter: null, baseline: '', revisions: [], pending: null, fallback: YOU, lastText: null,
-    baselineChanged: false, outcomes: [], labels: { accept: '✓', reject: '✗', you: '' },
+    baselineChanged: false, outcomes: [], labels: { accept: '✓', reject: '✗', you: '' }, compare: false,
 }
 
 export const reviewActive = () => state.on
@@ -160,6 +168,7 @@ export function setReview(payload: ReviewPayload | null | undefined, newDocument
     if (!on) {
         const was = state.on
         state.on = false
+        state.compare = false
         state.revisions = []
         state.pending = null
         state.lastText = null
@@ -179,6 +188,7 @@ export function setReview(payload: ReviewPayload | null | undefined, newDocument
         state.baselineChanged = false
     }
     state.on = true
+    state.compare = !!p.compare
     const was = state.view
     state.view = p.view === 'final' || p.view === 'original' || p.view === 'markup' ? p.view : p.show === false ? 'final' : 'markup'
     if (state.view !== was) { hideActions(); readingAt = null }
@@ -276,6 +286,27 @@ function redraw() {
     view.draw(shown(), text)
     // The baseline taken in (writing only, services above): the original view with it.
     presentNow()
+    reportPosition()
+}
+
+// ---- a comparison's place ----
+
+let positionSent = ''
+
+/**
+ * A read-only comparison (ReviewPayload.compare): where next and previous went among its differences (from 1; 0 before
+ * the first gone to) and how many there are, for the host's bar ("3 / 17"), each time either changes. All the
+ * differences, whatever the view: the host's bar counts them in the views that show none too.
+ */
+function reportPosition() {
+    if (!state.on || !state.compare || !host) return
+    const sorted = [...state.revisions].sort((a, b) => a.curStart - b.curStart)
+    const at = readingAt ? sorted.findIndex(r => r.id === readingAt) + 1 : 0
+    const loadId = host.loadId()
+    const said = `${loadId}:${at}:${sorted.length}`
+    if (said === positionSent) return
+    positionSent = said
+    transport.postMessage('ReviewPosition', { loadId, at, count: sorted.length })
 }
 
 // ---- reporting ----
@@ -291,7 +322,8 @@ function scheduleReport() {
 export function reportNow() {
     clearTimeout(reportTimer)
     reportTimer = 0
-    if (!state.on || !host || state.lastText === null) return
+    // A comparison's differences are nobody's revisions: the host keeps none (its place goes as ReviewPosition).
+    if (!state.on || !host || state.lastText === null || state.compare) return
     const text = state.lastText
     const counts = countRevisions(state.revisions)
     transport.postMessage('ReviewState', {
@@ -462,7 +494,7 @@ function go(back: boolean) {
     if (!r) return
     view?.setCaret(r.curStart)
     // Reading mode: brought into view and outlined, with no buttons.
-    if (readOnly) { readingAt = r.id; markCurrent(r.id); return }
+    if (readOnly) { readingAt = r.id; markCurrent(r.id); reportPosition(); return }
     // The caret is in it now: its buttons, even for the one just typed in (the reader went to it).
     quietUntilOther = null
     setTimeout(() => showActionsFor(r.id, true), 0)
@@ -683,3 +715,6 @@ export function revisionsForExport(): Revision[] | null {
     actionsFor,
     paths: { ...diffPaths },
 })
+
+/** For the unit tests: the state as the page holds it, its revisions whole. */
+export const __reviewForTests = () => ({ on: state.on, compare: state.compare, view: state.view, baseline: state.baseline, revisions: state.revisions })
