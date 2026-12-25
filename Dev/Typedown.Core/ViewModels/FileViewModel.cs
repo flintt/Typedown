@@ -85,7 +85,19 @@ namespace Typedown.Core.ViewModels
         [OnChangedMethod(nameof(OnFilePathChanged))]
         public string FilePath { get; private set; } = null;
 
-        public string ImageBasePath => string.IsNullOrEmpty(FilePath) ? SettingsViewModel.DefaultImageBasePath : Path.GetDirectoryName(FilePath);
+        public string ImageBasePath => TabsViewModel?.ActiveView is { } view ? view.BasePath ?? SettingsViewModel.DefaultImageBasePath
+            : string.IsNullOrEmpty(FilePath) ? SettingsViewModel.DefaultImageBasePath : Path.GetDirectoryName(FilePath);
+
+        /// <summary>
+        /// A read-only view is shown (TabsViewModel.ShowView: a comparison), not a document: nothing of the document's
+        /// own - a save, an export, a print, an upload - is done from it. Said in the log when asked for.
+        /// </summary>
+        private bool ViewShown(string what)
+        {
+            if (TabsViewModel?.ActiveView == null) return false;
+            Log.Debug($"{what}: a read-only view is shown, not a document; nothing done");
+            return true;
+        }
 
         public string FileName => Path.GetFileName(FilePath);
 
@@ -169,20 +181,20 @@ namespace Typedown.Core.ViewModels
             NewFromClipboardCommand.OnExecute.Subscribe(async _ => await NewFromClipboardAsync());
             OpenFileCommand.OnExecute.Subscribe(async x => await OpenFile(x));
             OpenFolderCommand.OnExecute.Subscribe(async x => await OpenFolder(x));
-            SaveAsCommand.OnExecute.Subscribe(async _ => await SaveAs());
-            SaveAsRemoteCommand.OnExecute.Subscribe(async _ => await SaveAsRemote());
-            SaveCommand.OnExecute.Subscribe(async _ => await Save());
+            SaveAsCommand.OnExecute.Subscribe(async _ => { if (!ViewShown("save as")) await SaveAs(); });
+            SaveAsRemoteCommand.OnExecute.Subscribe(async _ => { if (!ViewShown("save as remote")) await SaveAsRemote(); });
+            SaveCommand.OnExecute.Subscribe(async _ => { if (!ViewShown("save")) await Save(); });
             ExitCommand.OnExecute.Subscribe(_ => Exit());
             // "Clear recent files" cleared the folders too, which it does not say: each list has its own entry now.
             ClearHistoryCommand.OnExecute.Subscribe(x => { _ = AccessHistory.ClearFileHistory(); });
             ClearFolderHistoryCommand.OnExecute.Subscribe(x => { _ = AccessHistory.ClearFolderHistory(); });
             ClearAllHistoryCommand.OnExecute.Subscribe(x => { _ = AccessHistory.ClearHistory(); });
-            ExportCommand.OnExecute.Subscribe(Export);
+            ExportCommand.OnExecute.Subscribe(config => { if (!ViewShown("export")) Export(config); });
             QuickOpenCommand.OnExecute.Subscribe(_ => QuickOpen());
-            CheckDocumentCommand.OnExecute.Subscribe(_ => CheckDocument());
-            PrintCommand.OnExecute.Subscribe(_ => Print());
-            ShareToHedgeDocCommand.OnExecute.Subscribe(_ => ShareToHedgeDoc());
-            UploadLocalImagesCommand.OnExecute.Subscribe(async _ => await UploadLocalImages());
+            CheckDocumentCommand.OnExecute.Subscribe(_ => { if (!ViewShown("check document")) CheckDocument(); });
+            PrintCommand.OnExecute.Subscribe(_ => { if (!ViewShown("print")) Print(); });
+            ShareToHedgeDocCommand.OnExecute.Subscribe(_ => { if (!ViewShown("share")) ShareToHedgeDoc(); });
+            UploadLocalImagesCommand.OnExecute.Subscribe(async _ => { if (!ViewShown("upload images")) await UploadLocalImages(); });
             ImportCommand.OnExecute.Subscribe(_ => Import());
             RemoteInvoke.Handle<JToken, bool>("ExportCallback", ExportCallback);
             RemoteInvoke.Handle<JToken, bool>("PrintHTML", PrintHTML);
@@ -308,6 +320,8 @@ namespace Typedown.Core.ViewModels
             // Between two documents (DocumentArrival): no backup is written or deleted under either one's name.
             if (arrival.Pending) return true;
             var active = TabsViewModel?.ActiveTab;
+            // A read-only view (a comparison): no document, nothing of it to back up or to delete.
+            if (active?.View != null) return true;
             if (EditorViewModel.FileHash != EditorViewModel.CurrentHash && WorthBackup(FilePath, EditorViewModel.Markdown))
             {
                 var backedHash = EditorViewModel.CurrentHash;
@@ -344,7 +358,7 @@ namespace Typedown.Core.ViewModels
             if (tabs == null) return;
             foreach (var tab in tabs.Tabs.ToList())
             {
-                if (tab == tabs.ActiveTab)
+                if (tab == tabs.ActiveTab || tab.View != null)
                     continue;
                 if (!tab.Saved && WorthBackup(tab.FilePath, tab.Markdown))
                 {
@@ -364,6 +378,15 @@ namespace Typedown.Core.ViewModels
         }
 
         public TabsViewModel TabsViewModel => ServiceProvider.GetService<TabsViewModel>();
+
+        // A tab given another document (a file opened into it, a new one): the views of the one it held go (a comparison
+        // of its versions shows texts of a document no longer there).
+        private void BecomeNewDocument(Models.DocumentTab tab)
+        {
+            if (tab == null) return;
+            TabsViewModel?.CloseViewsOf(tab);
+            tab.BecomeNewDocument();
+        }
 
         /// <summary>Used by <see cref="TabsViewModel"/> when restoring a background tab into the editor.</summary>
         internal void SetFilePathFromTab(string path) => FilePath = path;
@@ -424,12 +447,13 @@ namespace Typedown.Core.ViewModels
         private async Task NewFileCore(bool postMessage, bool inNewTab, string initialText = null, CursorState initialCursor = null)
         {
             // Tabs (upstream #73): a new document opens in its own tab unless the current one is a pristine untitled tab.
-            if (inNewTab && TabsViewModel != null && !TabsViewModel.IsActiveTabBlank)
+            // Never into a read-only view's tab (a comparison): it is no document.
+            if ((inNewTab || TabsViewModel?.ActiveView != null) && TabsViewModel != null && !TabsViewModel.IsActiveTabBlank)
                 TabsViewModel.BeginNewTab();
             else if (!await AskToSave())
                 return;
             else
-                TabsViewModel?.ActiveTab?.BecomeNewDocument();
+                BecomeNewDocument(TabsViewModel?.ActiveTab);
             // Until the new document is in place the editor holds the one before (DocumentArrival): nothing of it is saved
             // or backed up meanwhile - the backup question below is a wait.
             using var arriving = arrival.Begin(null);
@@ -580,7 +604,7 @@ namespace Typedown.Core.ViewModels
                     }
                     EditionHooks.ReportDocumentOnDisk(path, text, written: false);
                     // Read: the reused tab now holds another document.
-                    if (startedTab == null) TabsViewModel?.ActiveTab?.BecomeNewDocument();
+                    if (startedTab == null) BecomeNewDocument(TabsViewModel?.ActiveTab);
                     var op = DocumentOperation.Of(TabsViewModel, openingTab);
                     readMs = openedAt.ElapsedMilliseconds;
                     var fileHash = Common.SimpleHash(text);
@@ -796,7 +820,7 @@ namespace Typedown.Core.ViewModels
         {
             if (TabsViewModel?.ActiveTab is { } tab)
             {
-                tab.BecomeNewDocument();
+                BecomeNewDocument(tab);
                 tab.IsPreview = false;
                 tab.BackupHash = 0;
                 tab.Cursor = null;

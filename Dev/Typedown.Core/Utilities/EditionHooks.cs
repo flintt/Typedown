@@ -630,8 +630,15 @@ namespace Typedown.Core.Utilities
             }
         }
 
-        /// <summary>Review mode's state for the document a window shows changed: its page takes it (null: no review).</summary>
-        public static void PostReview(AppViewModel window, object review) => window?.EditorViewModel?.PostReview(review);
+        /// <summary>
+        /// Review mode's state for the document a window shows changed: its page takes it (null: no review). Not while a
+        /// read-only view is shown (a comparison, Models.DocumentView): its marks are its own, and no document's review.
+        /// </summary>
+        public static void PostReview(AppViewModel window, object review)
+        {
+            if (window?.TabsViewModel?.ActiveView != null) return;
+            window?.EditorViewModel?.PostReview(review);
+        }
 
         /// <summary>One of review mode's commands for a window's page: next, previous, accept, reject, acceptAll, rejectAll (of one source, '' the reader).</summary>
         public static void PostReviewCommand(AppViewModel window, string command, string source = null) => window?.EditorViewModel?.PostReviewCommand(command, source);

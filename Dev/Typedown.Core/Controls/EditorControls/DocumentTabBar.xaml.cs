@@ -561,15 +561,22 @@ namespace Typedown.Core.Controls
                         item.Text = favoriteText;
                         item.IsEnabled = canFavorite && onDisk;
                         break;
-                    // Why the file's items are off for a document not saved yet (the menu report's M12).
-                    case "NotOnDisk": item.Visibility = onDisk ? Visibility.Collapsed : Visibility.Visible; break;
                 }
             }
             // An edition's entries for this document (EditionHooks.AddDocumentMenuItems), made afresh: the menu is one for
             // every tab, and the last tab's entries are taken out first.
             foreach (var old in editionTabItems) flyout.Items.Remove(old);
             editionTabItems.Clear();
-            if (menuTab == null) return;
+            // A read-only view's tab (a comparison, DocumentView): only the closes - it has no file, and no edition's entries
+            // are for it. Why the file's items are off for a document not saved yet (the menu report's M12).
+            var isView = menuTab?.View != null;
+            foreach (var item in flyout.Items)
+            {
+                var tag = item.Tag as string;
+                if (tag is "Close" or "CloseOthers" or "CloseToTheRight") continue;
+                item.Visibility = isView || (tag == "NotOnDisk" && onDisk) ? Visibility.Collapsed : Visibility.Visible;
+            }
+            if (menuTab == null || isView) return;
             var entries = EditionHooks.DocumentMenuItems(ViewModel, new EditionHooks.DocumentMenuTarget(menuTab.FilePath, menuTab));
             if (entries.Count == 0) return;
             var separator = new MenuFlyoutSeparator();

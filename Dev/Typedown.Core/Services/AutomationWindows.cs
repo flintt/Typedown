@@ -25,7 +25,8 @@ namespace Typedown.Core.Services
         /// <summary>The window holding a document, and its tab; null when no open window has it.</summary>
         public static async Task<(RegisteredWindow<AppViewModel> Window, DocumentTab Tab)?> FindDocumentAsync(string documentId)
         {
-            var found = await Registry.FindAsync(app => app.TabsViewModel?.Tabs.FirstOrDefault(t => t.DocumentId == documentId));
+            // A read-only view's tab (a comparison, Models.DocumentView) is no document: never found, edited or saved.
+            var found = await Registry.FindAsync(app => app.TabsViewModel?.Tabs.FirstOrDefault(t => t.View == null && t.DocumentId == documentId));
             return found == null ? null : (found.Value.Window, found.Value.Value);
         }
 

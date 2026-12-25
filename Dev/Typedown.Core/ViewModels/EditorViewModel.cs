@@ -194,7 +194,20 @@ namespace Typedown.Core.ViewModels
             EventCenter.GetObservable<EditorEventArgs>("ReviewState").Subscribe(x =>
             {
                 if (x.Args is not JObject state || state["loadId"]?.Value<int?>() != LoadId) return;
+                // A read-only view's marks are no document's revisions (the page sends none for one; never taken for one).
+                if (ShownView != null) return;
                 EditionHooks.ReportReview(new ReviewReport { Window = AppViewModel, Path = FileViewModel.FilePath, DocumentId = ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId, State = state });
+            });
+            // A read-only view's place among its differences (the page's ReviewPosition, services/reviewSession.ts): the one
+            // next or previous went to and how many there are, for the view's host (its bar's "3 / 17").
+            EventCenter.GetObservable<EditorEventArgs>("ReviewPosition").Subscribe(x =>
+            {
+                if (x.Args is not JObject place || place["loadId"]?.Value<int?>() != LoadId || ShownView is not { } view) return;
+                var at = place["at"]?.Value<int?>() ?? 0;
+                var count = place["count"]?.Value<int?>() ?? 0;
+                view.Position = (at, count);
+                try { view.PositionChanged?.Invoke(at, count); }
+                catch (Exception ex) { Log.Debug($"view: its host's position handler: {ex.Message}"); }
             });
             // How the page drew a long document (a part at a time or all at once, from what), for the log. The anchor (the
             // block that was at the top of the window) by its place and length: its text is the document's.
@@ -488,8 +501,15 @@ namespace Typedown.Core.ViewModels
             DocumentMarks.Set(path, Marks);
         }
 
-        /// <summary>Review mode's state for the document being loaded, as the edition has it (null: not in review).</summary>
-        private object ReviewForLoad() => EditionHooks.ReviewFor(AppViewModel, FileViewModel.FilePath, ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId);
+        /// <summary>
+        /// Review mode's state for the document being loaded, as the edition has it (null: not in review); for a read-only
+        /// view, its text marked against its baseline (DocumentView.Payload).
+        /// </summary>
+        private object ReviewForLoad() => ShownView is { } view ? view.Payload()
+            : EditionHooks.ReviewFor(AppViewModel, FileViewModel.FilePath, ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.DocumentId);
+
+        /// <summary>The read-only view shown (a comparison: TabsViewModel.ShowView), null when a document is.</summary>
+        private DocumentView ShownView => ServiceProvider.GetService<TabsViewModel>()?.ActiveTab?.View;
 
         /// <summary>
         /// The reader's own edits held: reading mode, or the edition's hold (review mode's original view shows the text
@@ -590,8 +610,10 @@ namespace Typedown.Core.ViewModels
         {
             // Another document, or this one again from its start: the caret it comes with (if any) is the current one.
             CurrentCursor = cursor as CursorState;
-            var scrollTop = Settings.RememberCursorPosition ? CursorMemory.GetScroll(FileViewModel.FilePath) : null;
-            var scrollAnchor = Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null;
+            // A read-only view where it was read last (kept with the view, not by any file's name).
+            var view = ShownView;
+            var scrollTop = view != null ? view.ScrollTop : Settings.RememberCursorPosition ? CursorMemory.GetScroll(FileViewModel.FilePath) : null;
+            var scrollAnchor = view == null && Settings.RememberCursorPosition ? ScrollAnchorOf(FileViewModel.FilePath) : null;
             loadClock = text != null && text.Length > 200000 ? System.Diagnostics.Stopwatch.StartNew() : null;
             loadText = text;
             MarkdownEditor?.PostMessage("LoadFile", new { text, basePath = FileViewModel.ImageBasePath, path = FileViewModel.FilePath, cursor, scrollTop, scrollAnchor, loadId = NoteLoad(text), hold = inputHold, review = ReviewForLoad(), marks = MarksForLoad() });
@@ -639,6 +661,14 @@ namespace Typedown.Core.ViewModels
         private void OnScroll(JToken arg)
         {
             ReportScrolled(arg);
+            // A read-only view's place kept with it, for when its tab is shown again.
+            if (ShownView is { } view)
+            {
+                if (FileLoaded && !EditorDetached && arg?["loadId"] is JToken load && load.Type == JTokenType.Integer && load.Value<int>() == LoadId
+                    && arg["scrollY"]?.Value<double?>() is double y)
+                    view.ScrollTop = y;
+                return;
+            }
             if (!FileLoaded || string.IsNullOrEmpty(FileViewModel.FilePath)) return;
             var scrollY = arg["scrollY"]?.Value<double?>();
             if (scrollY == null) return;

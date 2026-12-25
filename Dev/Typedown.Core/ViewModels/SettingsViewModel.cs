@@ -35,7 +35,7 @@ namespace Typedown.Core.ViewModels
         // Whether the page shows the source editor: the reader's choice (SourceCodeSetting), or a plain text file shown,
         // which is never in the visual editor - the host's menus, paste and selection follow this.
         [PropertyChanged.DoNotNotify]
-        public bool SourceCode { get => !ReadingHeld && (PlainTextShown || GetSettingValue(false)); set => SourceCodeSetting = value; }
+        public bool SourceCode { get => !ViewHeld && !ReadingHeld && (PlainTextShown || GetSettingValue(false)); set => SourceCodeSetting = value; }
 
         /// <summary>
         /// The reader's mode, visual or source, as stored: what the mode switches show and set (the View menu, the status
@@ -48,6 +48,12 @@ namespace Typedown.Core.ViewModels
             get { return GetSettingValue(false, nameof(SourceCode)); }
             set
             {
+                // A read-only view shown (ViewHeld): the mode stays reading there, and the reader's own is left as it was.
+                if (ViewHeld)
+                {
+                    ModeRefused(nameof(SourceCode));
+                    return;
+                }
                 var before = (SourceCodeSetting, SourceCode, PlainTextProse);
                 SetSettingValue(value, nameof(SourceCode));
                 if (value && ReadOnly) ReadOnly = false;
@@ -215,9 +221,15 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public bool ReadOnly
         {
-            get => ReadingHeld || GetSettingValue(false);
+            get => ViewHeld || ReadingHeld || GetSettingValue(false);
             set
             {
+                // A read-only view shown (ViewHeld): it is read whatever is asked, and the reader's own mode is left as it was.
+                if (ViewHeld)
+                {
+                    ModeRefused(nameof(ReadOnly));
+                    return;
+                }
                 // The reader leaving reading mode on a document shown read (ReadingHeld): theirs to edit after all.
                 if (!value && ReadingHeld) ReadingHeld = false;
                 // Leaving reading mode goes back to the mode it was entered from: source mode, which reading turned off,
@@ -255,6 +267,50 @@ namespace Typedown.Core.ViewModels
                 NotifyModes(modes);
             }
         }
+        private bool viewHeld;
+
+        /// <summary>
+        /// The tab shown is a read-only view (Models.DocumentView: a comparison of two texts): the window is in reading
+        /// mode while it is shown and back in the reader's own mode when another tab is - the stored mode is never touched,
+        /// and no other tab is shown read-only for it. Unlike <see cref="ReadingHeld"/>, the reader cannot let it go: the
+        /// mode switches do nothing while it holds. Not a setting: this window's, never stored (TabsViewModel sets it).
+        /// </summary>
+        [PropertyChanged.DoNotNotify]
+        public bool ViewHeld
+        {
+            get => viewHeld;
+            set
+            {
+                if (viewHeld == value) return;
+                var reading = ReadOnly;
+                var modes = (SourceCodeSetting, SourceCode, PlainTextProse);
+                viewHeld = value;
+                if (ReadOnly != reading) Notify(nameof(ReadOnly), ReadOnly);
+                NotifyModes(modes);
+                Notify(nameof(ViewHeld), value);
+            }
+        }
+
+        // A mode switch asked for while a read-only view is shown, and not made: the switches bound to the mode (the View
+        // menu's and the status bar's check marks) shown as it is again, once the binding that asked is done with it.
+        private void ModeRefused(string name)
+        {
+            Utilities.Log.Debug($"settings: {name} not changed while a read-only view is shown");
+            Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()?.TryEnqueue(() =>
+            {
+                try
+                {
+                    PropertyChanged?.Invoke(this, new(nameof(ReadOnly)));
+                    PropertyChanged?.Invoke(this, new(nameof(SourceCode)));
+                    PropertyChanged?.Invoke(this, new(nameof(SourceCodeSetting)));
+                }
+                catch (Exception ex)
+                {
+                    Utilities.Log.WriteLocal("SettingsPropertyChanged", $"{name}\n{ex}");
+                }
+            });
+        }
+
         /// <summary>Outline: expand collapsed sections automatically to reveal the current heading (upstream #35).</summary>
         public bool TocAutoExpand { get => GetSettingValue(true); set => SetSettingValue(value); }
         /// <summary>Reopen documents at the last caret position (upstream #50).</summary>

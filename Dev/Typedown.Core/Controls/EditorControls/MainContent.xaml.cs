@@ -54,6 +54,37 @@ namespace Typedown.Core.Controls
             EditionHooks.BarChanged += OnEditionBarChanged;
             disposables.Add(Disposable.Create(() => EditionHooks.BarChanged -= OnEditionBarChanged));
             ShowEditionBar();
+            if (ViewModel?.TabsViewModel is { } tabs)
+            {
+                tabs.ViewChanged += OnViewChanged;
+                disposables.Add(Disposable.Create(() => tabs.ViewChanged -= OnViewChanged));
+            }
+            ShowViewBar();
+        }
+
+        private void OnViewChanged(Models.DocumentView view)
+        {
+            if (DispatcherQueue.HasThreadAccess) ShowViewBar();
+            else DispatcherQueue.TryEnqueueSafe(ShowViewBar);
+        }
+
+        // A read-only view's bar while its tab is shown (TabsViewModel.ViewChanged); the page before this one (left for the
+        // settings) lets it go, as an edition's bar.
+        private void ShowViewBar()
+        {
+            var bar = ViewModel?.TabsViewModel?.ActiveView?.Bar;
+            if (bar == null)
+            {
+                ViewBarHost.Content = null;
+                ViewBarHost.Visibility = Visibility.Collapsed;
+                return;
+            }
+            if (ViewBarHost.Content == bar) { ViewBarHost.Visibility = Visibility.Visible; return; }
+            if (barHosts.TryGetValue(bar, out var held) && held != ViewBarHost && held.Content == bar) held.Content = null;
+            else if ((bar as FrameworkElement)?.Parent is ContentPresenter owner && owner != ViewBarHost) owner.Content = null;
+            barHosts.AddOrUpdate(bar, ViewBarHost);
+            ViewBarHost.Content = bar;
+            ViewBarHost.Visibility = Visibility.Visible;
         }
 
         private void OnEditionBarChanged(AppViewModel app)
@@ -182,6 +213,7 @@ namespace Typedown.Core.Controls
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             EditionBarHost.Content = null;
+            ViewBarHost.Content = null;
             disposables.Clear();
             Bindings?.StopTracking();
         }

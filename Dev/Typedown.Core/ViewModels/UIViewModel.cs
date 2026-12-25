@@ -437,6 +437,13 @@ namespace Typedown.Core.ViewModels
             disposables.Add(SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.ReadOnly)).Subscribe(_ => UpdateTitle()));
             disposables.Add(this.WhenPropertyChanged(nameof(AutomationConnected)).Subscribe(_ => UpdateTitle()));
             disposables.Add(this.WhenPropertyChanged(nameof(AutomationNotice)).Subscribe(_ => UpdateTitle()));
+            // A read-only view's tab shown, left or retitled (another version picked): its own title, not "Untitled".
+            if (AppViewModel.TabsViewModel is { } tabs)
+            {
+                void OnViewChanged(Models.DocumentView _) => UpdateTitle();
+                tabs.ViewChanged += OnViewChanged;
+                disposables.Add(Disposable.Create(() => tabs.ViewChanged -= OnViewChanged));
+            }
             // The reader closed the side pane under the results list: the list goes with it, and nothing is put back later.
             disposables.Add(SettingsViewModel.WhenPropertyChanged(nameof(SettingsViewModel.SidePaneOpen)).Subscribe(_ =>
             {
@@ -510,7 +517,10 @@ namespace Typedown.Core.ViewModels
                 var title = new StringBuilder();
                 if (!AppViewModel.EditorViewModel.DisplaySaved)
                     title.Append('*');
-                if (AppViewModel.FileViewModel.FileName != null)
+                var view = AppViewModel.TabsViewModel?.ActiveView;
+                if (view != null)
+                    title.Append(view.Title + " - ");
+                else if (AppViewModel.FileViewModel.FileName != null)
                     title.Append(AppViewModel.FileViewModel.FileName + " - ");
                 title.Append(Config.AppName);
                 if (Config.IsAutomationTestHost && ShowTestHostMarker)

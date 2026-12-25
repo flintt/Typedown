@@ -70,7 +70,8 @@ namespace Typedown.Core.ViewModels
         /// </summary>
         public static bool IsBlank(DocumentTab tab, bool active, FileViewModel file, EditorViewModel editor)
         {
-            if (tab == null) return false;
+            // A read-only view (a comparison) is never a blank document, whatever it shows.
+            if (tab == null || tab.View != null) return false;
             return active
                 ? file.FilePath == null && editor.Saved && string.IsNullOrWhiteSpace(editor.Markdown)
                 : string.IsNullOrEmpty(tab.FilePath) && tab.Saved && string.IsNullOrWhiteSpace(tab.Markdown ?? Common.DefaultMarkdwn);

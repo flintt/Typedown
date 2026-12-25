@@ -76,7 +76,12 @@ namespace Typedown.Core.Controls
             EditionHooks.OverlayChanged += OnOverlayChanged;
             disposables.Add(Disposable.Create(() => EditionHooks.OverlayChanged -= OnOverlayChanged));
             if (ViewModel?.TabsViewModel is { } tabs)
+            {
                 disposables.Add(tabs.WhenPropertyChanged(nameof(TabsViewModel.ActiveTab)).Subscribe(_ => EditionHooks.CloseOverlay(ViewModel)));
+                tabs.ViewChanged += OnViewChanged;
+                disposables.Add(Disposable.Create(() => tabs.ViewChanged -= OnViewChanged));
+            }
+            ShowViewCover();
             if (Editor != null)
                 disposables.Add(ViewModel.FileViewModel.WhenPropertyChanged(nameof(FileViewModel.FilePath)).Subscribe(_ => EditionHooks.CloseOverlay(ViewModel)));
             ShowOverlay();
@@ -108,6 +113,33 @@ namespace Typedown.Core.Controls
             EditionOverlayHost.Visibility = Visibility.Visible;
         }
 
+        private void OnViewChanged(Models.DocumentView view)
+        {
+            if (DispatcherQueue.HasThreadAccess) ShowViewCover();
+            else DispatcherQueue.TryEnqueueSafe(ShowViewCover);
+        }
+
+        // Which container's host holds a view's cover now: the one before this (left for the settings) lets it go.
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, ContentPresenter> coverHosts = new();
+
+        // A read-only view's own page over the editor while its tab is shown (TabsViewModel.ViewChanged), none otherwise.
+        private void ShowViewCover()
+        {
+            var cover = ViewModel?.TabsViewModel?.ActiveView?.Cover;
+            if (cover == null)
+            {
+                ViewCoverHost.Content = null;
+                ViewCoverHost.Visibility = Visibility.Collapsed;
+                return;
+            }
+            if (ViewCoverHost.Content == cover) { ViewCoverHost.Visibility = Visibility.Visible; return; }
+            if (coverHosts.TryGetValue(cover, out var held) && held != ViewCoverHost && held.Content == cover) held.Content = null;
+            else if ((cover as FrameworkElement)?.Parent is ContentPresenter owner && owner != ViewCoverHost) owner.Content = null;
+            coverHosts.AddOrUpdate(cover, ViewCoverHost);
+            ViewCoverHost.Content = cover;
+            ViewCoverHost.Visibility = Visibility.Visible;
+        }
+
         private void RebuildHome()
         {
             if (HomeView?.Parent is not Panel parent) return;
@@ -125,6 +157,7 @@ namespace Typedown.Core.Controls
             if (Editor != null) Editor.EditorDetached = true;
             MarkdownEditorPresenter.Content = null;
             EditionOverlayHost.Content = null;
+            ViewCoverHost.Content = null;
             disposables.Clear();
             Bindings?.StopTracking();
         }

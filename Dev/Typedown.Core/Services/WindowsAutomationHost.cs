@@ -96,8 +96,9 @@ namespace Typedown.Core.Services
                     {
                         WindowId = window.WindowId,
                         Active = IsActive(app),
-                        DocumentCount = app.TabsViewModel?.Tabs.Count ?? 0,
-                        ActiveDocumentId = app.TabsViewModel?.ActiveTab?.DocumentId,
+                        // The documents: a read-only view's tab (a comparison) is none, and while one is shown none is active.
+                        DocumentCount = app.TabsViewModel?.Tabs.Count(t => t.View == null) ?? 0,
+                        ActiveDocumentId = app.TabsViewModel?.ActiveTab is { View: null } shown ? shown.DocumentId : null,
                     }));
                 }
                 catch (AutomationException e) when (e.Kind == AutomationErrorKind.window_not_found) { }
@@ -122,7 +123,7 @@ namespace Typedown.Core.Services
             {
                 try
                 {
-                    result.AddRange(await Registry.OnWindowAsync(id, app => app.TabsViewModel.Tabs.Select(t => Info(app, id, t)).ToList()));
+                    result.AddRange(await Registry.OnWindowAsync(id, app => app.TabsViewModel.Tabs.Where(t => t.View == null).Select(t => Info(app, id, t)).ToList()));
                 }
                 catch (AutomationException e) when (e.Kind == AutomationErrorKind.window_not_found && windowId == null) { }
             }

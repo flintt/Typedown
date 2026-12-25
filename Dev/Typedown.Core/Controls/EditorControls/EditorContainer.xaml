@@ -199,6 +199,9 @@
             x:Name="FindReplaceDialog" 
             x:Load="{x:Bind IsFindReplaceLoad, Mode=OneWay}"
             RenderTransform="{StaticResource FindReplaceTransform}"/>
+        <!-- A read-only view's own page over the editor (Models.DocumentView.Cover: a comparison's source differences), while
+             its tab is shown and it has one. -->
+        <ContentPresenter x:Name="ViewCoverHost" Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
         <!-- An edition's page over all of it (EditionHooks.ShowOverlay): the writing timeline. -->
         <ContentPresenter x:Name="EditionOverlayHost" Visibility="Collapsed"/>
     </Grid>

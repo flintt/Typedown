@@ -89,7 +89,13 @@ namespace Typedown.Core.Models
         /// <summary>Opened by a single click in the file tree: the next single-click open replaces this tab (VS Code style).</summary>
         public bool IsPreview { get; set; }
 
-        public string Title => string.IsNullOrEmpty(FilePath) ? Locale.GetString("Untitled") : Path.GetFileName(FilePath);
+        /// <summary>
+        /// A read-only view of the host's (a comparison of two texts) rather than a document: never saved, backed up or
+        /// brought back with the session; null for a document.
+        /// </summary>
+        public DocumentView View { get; init; }
+
+        public string Title => View != null ? View.Title : string.IsNullOrEmpty(FilePath) ? Locale.GetString("Untitled") : Path.GetFileName(FilePath);
 
         public string DisplayTitle => (IsDirty ? $"{Title} •" : Title) + (RemoteMark != null ? " " + RemoteMark : "");
 
@@ -104,7 +110,14 @@ namespace Typedown.Core.Models
         public string WidestTitle => $"{Title} • !";
 
         // A remote document's is where it is on the server ("My NAS / 2026 / a.md"), never the working copy's path.
-        public string ToolTip => string.IsNullOrEmpty(FilePath) ? Title : Services.RemoteLocations.ShownOf(FilePath) ?? FilePath;
+        public string ToolTip => View != null ? View.ToolTip ?? View.Title : string.IsNullOrEmpty(FilePath) ? Title : Services.RemoteLocations.ShownOf(FilePath) ?? FilePath;
+
+        /// <summary>A view's title or tooltip changed (its document renamed, another version picked): the strip shows it.</summary>
+        public void ViewTitleChanged()
+        {
+            foreach (var name in new[] { nameof(Title), nameof(DisplayTitle), nameof(WidestTitle), nameof(ToolTip) })
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
 
         public event PropertyChangedEventHandler PropertyChanged;
     }

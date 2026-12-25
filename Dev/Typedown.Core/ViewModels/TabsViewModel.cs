@@ -39,10 +39,16 @@ namespace Typedown.Core.ViewModels
             // A first-edit notice is for the document it was said for: not over another one, nor over the home page.
             private set
             {
+                var before = activeTab;
                 activeTab = value;
                 showRequests++;
                 if (value != null) { recentTabs.Remove(value); recentTabs.Insert(0, value); }
                 ServiceProvider.GetService<UIViewModel>()?.HideFirstEditNotice();
+                // A read-only view (DocumentView) read whatever the reader's mode, the mode told to the page before the
+                // view's text is loaded; any other tab in the reader's own mode again.
+                if ((before?.View != null) != (value?.View != null) && ServiceProvider.GetService<SettingsViewModel>() is { } settings)
+                    settings.ViewHeld = value?.View != null;
+                if (before?.View != null || value?.View != null) ViewChanged?.Invoke(value?.View);
             }
         }
 
@@ -96,7 +102,8 @@ namespace Typedown.Core.ViewModels
             disposables.Add(EditorViewModel.WhenPropertyChanged(nameof(EditorViewModel.Saved)).Subscribe(_ =>
             {
                 if (switching) return;
-                ActiveTab.IsDirty = !EditorViewModel.Saved;
+                // A read-only view has nothing to save, whatever the page reports.
+                ActiveTab.IsDirty = !EditorViewModel.Saved && ActiveTab.View == null;
                 if (ActiveTab.IsDirty) ActiveTab.IsPreview = false;
             }));
         }
@@ -115,7 +122,7 @@ namespace Typedown.Core.ViewModels
         }
 
         /// <summary>True when the active tab is a pristine untitled document that a new/open action may reuse.</summary>
-        public bool IsActiveTabBlank => FileViewModel.FilePath == null && EditorViewModel.Saved
+        public bool IsActiveTabBlank => ActiveTab?.View == null && FileViewModel.FilePath == null && EditorViewModel.Saved
             // The editor may give an empty document back as it likes (a line break, none): still nothing in it.
             && (EditorViewModel.CurrentHash == Common.SimpleHash(Common.DefaultMarkdwn) || string.IsNullOrWhiteSpace(EditorViewModel.Markdown));
 
@@ -123,7 +130,7 @@ namespace Typedown.Core.ViewModels
         /// Single-click open navigates within the current tab: it may replace the active document whenever it has no
         /// unsaved changes (a dirty document gets a new tab instead).
         /// </summary>
-        public bool CanReuseActiveTabForPreview => IsActiveTabBlank || EditorViewModel.Saved;
+        public bool CanReuseActiveTabForPreview => ActiveTab?.View == null && (IsActiveTabBlank || EditorViewModel.Saved);
 
         /// <summary>Copies the live editor state into the active tab.</summary>
         public void SnapshotActive()
@@ -136,13 +143,14 @@ namespace Typedown.Core.ViewModels
             tab.CurrentHash = editor.CurrentHash;
             tab.FileHash = editor.FileHash;
             tab.DiskHash = FileViewModel.DiskHash;
-            tab.Saved = editor.Saved;
+            // A read-only view is never unsaved, whatever the page gave back.
+            tab.Saved = editor.Saved || tab.View != null;
             tab.AutoSavedSucc = editor.AutoSavedSucc;
             tab.AutoSaveHeldBack = editor.AutoSaveHeldBack;
             tab.FileLoaded = editor.FileLoaded;
             tab.Cursor = editor.CurrentCursor;
             tab.History = editor.History;
-            tab.IsDirty = !editor.Saved;
+            tab.IsDirty = !tab.Saved;
         }
 
         /// <summary>
@@ -305,6 +313,11 @@ namespace Typedown.Core.ViewModels
 
         private void Restore(DocumentTab tab)
         {
+            if (tab.View != null)
+            {
+                RestoreView(tab);
+                return;
+            }
             var editor = EditorViewModel;
             FileViewModel.SetFilePathFromTab(tab.FilePath);
             FileViewModel.FileFormat = tab.FileFormat ?? Utilities.TextFileFormat.Default;
@@ -353,6 +366,16 @@ namespace Typedown.Core.ViewModels
                 Tabs.Remove(tab);
                 return true;
             }
+            // A read-only view: nothing in it to ask about, nor to show first.
+            if (tab.View != null && Tabs.Count > 1)
+            {
+                if (tab != ActiveTab)
+                {
+                    RemoveTab(tab);
+                    return true;
+                }
+                return CloseShown(tab);
+            }
             if (tab != ActiveTab) await SwitchTo(tab);
             // Not shown after all (another switch won meanwhile, or it went): what is asked about and closed below is the
             // tab shown, which would be another one - it asked about C and removed an unsaved B (the audit's A02).
@@ -371,10 +394,19 @@ namespace Typedown.Core.ViewModels
             // Closed meanwhile by another close, or the last tab now (two closes of the last two tabs at once): the last
             // one goes the last tab's way - removing it left no tab and the next pick read Tabs[-1] (the audit's A03).
             if (!Tabs.Contains(tab)) return true;
+            // Its views go with it (a comparison of its versions): the last tab then the document alone.
+            CloseViewsOf(tab);
             if (Tabs.Count == 1) return await CloseTab(tab);
+            CloseShown(tab);
+            await FileViewModel.CheckExternalChangeAfterSwitch();
+            return true;
+        }
+
+        // The tab shown taken from the strip, and the one to show instead put in the editor.
+        private bool CloseShown(DocumentTab tab)
+        {
             var index = Tabs.IndexOf(tab);
-            Tabs.Remove(tab);
-            recentTabs.Remove(tab);
+            RemoveTab(tab);
             // Back to the tab used before it, as an editor's tabs do (the reader's choice, 2026-11-02); the strip's
             // neighbour only when none of the others was shown yet. The neighbour the strip selects as the tab goes asks
             // for itself (SwitchTo), and gives way to this one (ActiveTab counts it).
@@ -389,8 +421,22 @@ namespace Typedown.Core.ViewModels
             {
                 switching = false;
             }
-            await FileViewModel.CheckExternalChangeAfterSwitch();
             return true;
+        }
+
+        // A tab taken from the strip, as every close takes one: a view told it is closed.
+        private void RemoveTab(DocumentTab tab)
+        {
+            Tabs.Remove(tab);
+            recentTabs.Remove(tab);
+            if (tabBeforeNew == tab) tabBeforeNew = null;
+            if (previousTab == tab) previousTab = null;
+            if (tab.View is { } view)
+            {
+                Log.Debug($"tabs: view closed ({view.Title})");
+                try { view.Closed?.Invoke(); }
+                catch (Exception ex) { Log.Debug($"tabs: a view's close: {ex.Message}"); }
+            }
         }
 
         /// <summary>The tab menu's Close Others: every tab but <paramref name="keep"/>. False when a question about saving was cancelled.</summary>
@@ -405,13 +451,14 @@ namespace Typedown.Core.ViewModels
         private async Task<bool> CloseMany(List<DocumentTab> tabs, DocumentTab keep)
         {
             if (keep == null || !Tabs.Contains(keep)) return false;
+            // A view kept keeps its document: it shows that document's texts, and goes when it goes.
+            if (keep.View?.Owner is { } owner) tabs = tabs.Where(t => t != owner).ToList();
             foreach (var tab in tabs.Where(t => t != ActiveTab && (t.Pending || t.Saved)).ToList())
             {
                 if (!Tabs.Contains(tab) || tab == ActiveTab) continue;
-                if (string.IsNullOrEmpty(tab.FilePath)) FileViewModel.AutoBackup.DeleteBackup(null, tab.DocumentId);
-                Tabs.Remove(tab);
-                recentTabs.Remove(tab);
-                if (tabBeforeNew == tab) tabBeforeNew = null;
+                if (tab.View == null && string.IsNullOrEmpty(tab.FilePath)) FileViewModel.AutoBackup.DeleteBackup(null, tab.DocumentId);
+                RemoveTab(tab);
+                CloseViewsOf(tab);
             }
             foreach (var tab in tabs)
             {
@@ -450,6 +497,8 @@ namespace Typedown.Core.ViewModels
             else flushed = await EditorViewModel.FlushContentAsync(keepSource: true);
             foreach (var tab in Tabs.ToList())
             {
+                // A read-only view: nothing to save or ask about.
+                if (tab.View != null) continue;
                 var unknown = tab == ActiveTab && !flushed;
                 var dirty = tab == ActiveTab ? (!EditorViewModel.Saved || !flushed) : !tab.Saved;
                 if (!dirty) continue;
@@ -508,15 +557,137 @@ namespace Typedown.Core.ViewModels
 
         private (List<string> Files, int Active, string ActiveDocumentId, List<string> Order) SessionNow(DocumentTab shown)
         {
-            var files = Tabs.Select(t => t == ActiveTab ? FileViewModel.FilePath : t.FilePath).ToList();
+            // The documents only: a read-only view is not brought back at the next start (its document is, and is the one
+            // shown when the view was).
+            var documents = Tabs.Where(t => t.View == null).ToList();
+            var files = documents.Select(t => t == ActiveTab ? FileViewModel.FilePath : t.FilePath).ToList();
             var shownTab = shown != null && Tabs.Contains(shown) ? shown : ActiveTab;
-            var activeIndex = Tabs.IndexOf(shownTab);
+            if (shownTab?.View != null) shownTab = shownTab.View.Owner;
+            var activeIndex = documents.IndexOf(shownTab);
             var activePath = activeIndex >= 0 ? files[activeIndex] : null;
             var kept = files.Where(f => !string.IsNullOrEmpty(f)).ToList();
             // An untitled document has no place in the file list: it is named by its document id, which its backup keeps
             // (the first file came back active instead, or the last untitled one recovered).
-            var order = Tabs.Select((t, i) => SessionMemory.OrderKey(files[i], t.DocumentId)).ToList();
+            var order = documents.Select((t, i) => SessionMemory.OrderKey(files[i], t.DocumentId)).ToList();
             return (kept, Math.Max(0, kept.IndexOf(activePath)), string.IsNullOrEmpty(activePath) ? shownTab?.DocumentId : null, order);
+        }
+
+        /// <summary>
+        /// The read-only view shown changed (DocumentView: another tab shown, or the view's bar, cover or texts changed):
+        /// the window's hosts show its bar and cover (MainContent, EditorContainer). Null when a document is shown.
+        /// </summary>
+        public event Action<DocumentView> ViewChanged;
+
+        /// <summary>The read-only view shown, null when a document is.</summary>
+        public DocumentView ActiveView => ActiveTab?.View;
+
+        /// <summary>The read-only views open of a document (its tab, while it holds that document).</summary>
+        public IReadOnlyList<DocumentView> ViewsOf(DocumentTab owner) =>
+            Tabs.Where(t => t.View != null && t.View.OwnerIs(owner)).Select(t => t.View).ToList();
+
+        /// <summary>
+        /// Shows a read-only view in a tab of its own, right of its document's (made the first time, the same tab after):
+        /// true when it is shown. Its document must be open in this window.
+        /// </summary>
+        public async Task<bool> ShowView(DocumentView view)
+        {
+            if (view == null) return false;
+            var tab = Tabs.FirstOrDefault(t => t.View == view);
+            var made = false;
+            if (tab == null)
+            {
+                if (!Tabs.Contains(view.Owner) || !view.OwnerIs(view.Owner)) return false;
+                var hash = Common.SimpleHash(view.Text ?? "");
+                tab = new DocumentTab { View = view, Markdown = view.Text ?? "", CurrentHash = hash, FileHash = hash, Saved = true };
+                // Right of its document and of the views of it already there.
+                var at = Tabs.IndexOf(view.Owner) + 1;
+                while (at < Tabs.Count && Tabs[at].View?.Owner == view.Owner) at++;
+                Tabs.Insert(at, tab);
+                made = true;
+                Log.Debug($"tabs: view opened ({view.Title}) at {at}");
+            }
+            await SwitchTo(tab);
+            if (ActiveTab == tab) return true;
+            // Not shown (the page did not hand the document's text over): not left in the strip unseen.
+            if (made && Tabs.Contains(tab)) RemoveTab(tab);
+            return false;
+        }
+
+        /// <summary>
+        /// A view's texts or its way of showing them changed (another version picked, the sides swapped, the view's
+        /// Showing): the page shows it again if it is the tab shown - its text and baseline loaded again when
+        /// <paramref name="reload"/>, else only how it is shown - and the strip and the hosts take its title, bar and cover.
+        /// </summary>
+        public void UpdateView(DocumentView view, bool reload)
+        {
+            var tab = Tabs.FirstOrDefault(t => t.View == view);
+            if (tab == null) return;
+            tab.ViewTitleChanged();
+            if (tab != ActiveTab)
+            {
+                var hash = Common.SimpleHash(view.Text ?? "");
+                tab.Markdown = view.Text ?? "";
+                tab.CurrentHash = tab.FileHash = hash;
+                return;
+            }
+            if (reload) LoadView(tab, view);
+            else EditorViewModel.PostReview(view.Payload(withBaseline: false));
+            ViewChanged?.Invoke(view);
+        }
+
+        /// <summary>Closes a view's tab (the host's Close): back to the tab used before it.</summary>
+        public Task<bool> CloseView(DocumentView view)
+        {
+            var tab = Tabs.FirstOrDefault(t => t.View == view);
+            return tab == null ? Task.FromResult(false) : CloseTab(tab);
+        }
+
+        /// <summary>
+        /// The views of a document closed: it was closed, or its tab now holds another document (a file opened into it, a
+        /// new document). Not the one shown - its document is never closed or replaced while a view of it is shown.
+        /// </summary>
+        public void CloseViewsOf(DocumentTab owner)
+        {
+            foreach (var tab in Tabs.Where(t => t.View?.Owner == owner && t != ActiveTab).ToList())
+                RemoveTab(tab);
+        }
+
+        // A view put in the editor: its text read-only (SettingsViewModel.ViewHeld, set as it became the tab shown), marked
+        // against its baseline, at the place it was read at. Nothing of the document before stays: no path, no history.
+        private void RestoreView(DocumentTab tab)
+        {
+            var view = tab.View;
+            try { view.BeforeShown?.Invoke(); }
+            catch (Exception ex) { Log.Debug($"tabs: a view's update before it is shown: {ex.Message}"); }
+            LoadView(tab, view);
+            // Its bar and cover as the update left them (the hosts were told as the tab became the one shown).
+            ViewChanged?.Invoke(view);
+        }
+
+        private void LoadView(DocumentTab tab, DocumentView view)
+        {
+            var editor = EditorViewModel;
+            var text = view.Text ?? "";
+            var hash = Common.SimpleHash(text);
+            tab.Markdown = text;
+            tab.CurrentHash = tab.FileHash = hash;
+            tab.Saved = true;
+            tab.IsDirty = false;
+            FileViewModel.SetFilePathFromTab(null);
+            FileViewModel.FileFormat = Utilities.TextFileFormat.Default;
+            FileViewModel.DiskHash = 0;
+            editor.History = tab.History ?? new ContentHistory();
+            editor.Markdown = text;
+            editor.FileHash = hash;
+            editor.CurrentHash = hash;
+            editor.Saved = true;
+            editor.AutoSavedSucc = true;
+            editor.AutoSaveHeldBack = null;
+            // Taken as the page gives it back, every time: a view has no history or hash of its own to keep.
+            editor.FileLoaded = false;
+            // Its place among the differences told again by the page for this load.
+            view.Position = null;
+            editor.PostLoadFile(text, null);
         }
 
         public void Dispose()
