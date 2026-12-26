@@ -129,6 +129,14 @@ jobs:
       - name: Install CJK fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
+      # The checks' own packages (markdown-it, which stacked-flanking-check compares the editor with); the rest come
+      # from the editor's node_modules (NODE_PATH below). v1.4.7's first tag build failed without it: the check had
+      # only run on machines that had Tools/EditorBench/node_modules already.
+      - name: Install editor check packages
+        if: steps.checked.outputs.passed != 'true'
+        working-directory: Tools/EditorBench
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
       # These exercise the built application in Chrome. They caught source rewriting and parser-boundary bugs
       # that unit tests cannot see because those bugs only appear while loading and switching editor modes.
       - name: Test editor integration
