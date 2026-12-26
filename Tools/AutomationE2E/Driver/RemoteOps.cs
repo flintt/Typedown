@@ -104,8 +104,7 @@ internal static partial class Program
             Check(await Eventually(async () => await DavText(top + "renamed.md") == "# a\n" && !await DavExists(top + "a.md"), 15000, 300), "renamed on the server, the content the same");
             var doc = await RemoteDocWhen(c, windowId, d => (string?)d["remote"] == $"remote:{location}/renamed.md", "the open tab follows", 10000);
             Check(((string?)doc["tabTitle"] ?? "").Contains("renamed.md"), "its tab says the new name: " + doc["tabTitle"]);
-            await TypeInto(c, id, "-edited");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-edited");
             Check(await Eventually(async () => (await DavText(top + "renamed.md"))?.Contains("edited") == true, 20000, 300), "its next save goes to the new name");
             Check(!await DavExists(top + "a.md"), "and not to the old one");
         }
@@ -321,8 +320,7 @@ internal static partial class Program
             Check(await Eventually(async () => (await DavText(top + "docs/saved.md"))?.Contains("# RT17 " + run) == true, 20000, 300), "the server has the document");
             var doc = await RemoteDocWhen(c, windowId, d => (string?)d["remote"] == $"remote:{location}/docs/saved.md", "the tab is the remote document now", 10000);
             notes.Add("after Save as remote: " + doc["tabTitle"] + " | " + doc["status"]);
-            await TypeInto(c, local, "-more");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, local, windowId, "-more");
             Check(await Eventually(async () => (await DavText(top + "docs/saved.md"))?.Contains("more") == true, 20000, 300), "its next save goes there");
         }
         finally

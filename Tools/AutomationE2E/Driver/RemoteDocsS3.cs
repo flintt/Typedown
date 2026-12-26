@@ -59,18 +59,15 @@ internal static partial class Program
             notes.Add("probe: " + mode);
             Check(mode == "Reliable", "MinIO keeps If-Match: reliable");
             var id = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/s.md", "s.md");
-            await TypeInto(c, id, "-one");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-one");
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced" && ((string?)d["status"] ?? "").Contains("RT11 S3"), "saved to the bucket", 30000);
             { string? inBucket = null, inEditor = null; await Eventually(async () => (inBucket = await MinioText(prefix + "s.md")) == (inEditor = (string)(await Get(c, id))["text"]!), 20000, 300); Check(inBucket == inEditor, "the bucket has the editor's text: " + Newtonsoft.Json.JsonConvert.SerializeObject(inBucket) + " vs " + Newtonsoft.Json.JsonConvert.SerializeObject(inEditor)); }
-            await TypeInto(c, id, "-two");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-two");
             Check(await Eventually(async () => await MinioText(prefix + "s.md") == (string)(await Get(c, id))["text"]!, 20000, 300), "and again");
             notes.Add("shot, S3 saved: " + SideBarShot("RT11-1-saved"));
 
             await MinioPut(prefix + "s.md", "# RT11\n\ntheirs\n");
-            await TypeInto(c, id, "-mine");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-mine");
             Check(await Eventually(() => Task.FromResult(FindNamed(window, "Keep mine", ControlType.Button) != null), 20000, 200), "the conflict dialog");
             await ClickDialogButtonNamed(c, windowId, window, "Keep mine", DialogButton.Primary);
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced", "kept mine: up", 30000);
@@ -79,8 +76,7 @@ internal static partial class Program
             Check(Directory.GetFiles(kept).OrderByDescending(File.GetLastWriteTimeUtc).Select(File.ReadAllText).First().Contains("theirs"), "theirs kept as a copy");
 
             var deep = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/deep/d.md", "deep", "d.md");
-            await TypeInto(c, deep, "-edited");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, deep, windowId, "-edited");
             Check(await Eventually(async () => (await MinioText(prefix + "deep/d.md"))?.Contains("edited") == true, 20000, 300), "a prefix-only folder's document saves too");
         }
         finally
@@ -113,22 +109,19 @@ internal static partial class Program
             notes.Add("probe without ETags: " + mode);
             Check(mode == "CompareBeforeWrite", "no ETags: compare before writing");
             var id = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/x.md", "x.md");
-            await TypeInto(c, id, "-one");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-one");
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced", "saved", 30000);
             { string? inBucket = null, inEditor = null; await Eventually(async () => (inBucket = await MinioText(prefix + "x.md")) == (inEditor = (string)(await Get(c, id))["text"]!), 20000, 300); Check(inBucket == inEditor, "the bucket has the editor's text: " + Newtonsoft.Json.JsonConvert.SerializeObject(inBucket) + " vs " + Newtonsoft.Json.JsonConvert.SerializeObject(inEditor)); }
 
             await MinioPut(prefix + "x.md", "# RT12\n\ntheirs\n");
-            await TypeInto(c, id, "-mine");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-mine");
             Check(await Eventually(() => Task.FromResult(FindNamed(window, "Reload", ControlType.Button) != null), 20000, 200), "the comparison finds their change: the conflict dialog");
             await ClickDialogButtonNamed(c, windowId, window, "Reload", DialogButton.Secondary);
             Check(await Eventually(async () => ((string?)(await Get(c, id))["text"] ?? "").Contains("theirs"), 10000), "Reload: theirs in the editor");
             Check(await MinioText(prefix + "x.md") == "# RT12\n\ntheirs\n", "the bucket keeps theirs");
 
             await Proxy("mode=full", 8785);
-            await TypeInto(c, id, "-full");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-full");
             var doc = await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "action", "a full bucket waits for the reader", 30000);
             notes.Add("full: " + doc["status"]);
             Check(((string?)doc["status"] ?? "").Contains("full"), "said: full");

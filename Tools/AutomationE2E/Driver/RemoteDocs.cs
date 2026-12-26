@@ -67,6 +67,20 @@ internal static partial class Program
         Chord("Ctrl+S");
     }
 
+    /// <summary>
+    /// Typed with real keys, then saved with Ctrl+S once the document has every letter. TypeInto sends the keys all at
+    /// once and leaves checking they arrived to its caller: a Ctrl+S 150 ms later saved before a busy page had the last
+    /// of them (RT10 on a test PC, 2026-12-26: "-before-the-restar" and "-before-the-rest" in its working copy).
+    /// </summary>
+    private static async Task TypeThenSave(Client c, string documentId, string windowId, string text)
+    {
+        await TypeInto(c, documentId, text);
+        var got = "";
+        Check(await Eventually(async () => (got = (string?)(await Get(c, documentId))["text"] ?? "").Contains(text), 5000, 100),
+            $"the document has the typed \"{text}\" before Ctrl+S: " + Newtonsoft.Json.JsonConvert.SerializeObject(got));
+        await SaveByKeys(c, windowId);
+    }
+
     /// <summary>A dialog's button clicked with the mouse by the words on it; the hook's press when it is not found.</summary>
     private static async Task ClickDialogButtonNamed(Client c, string windowId, IntPtr window, string name, DialogButton fallback)
     {
@@ -120,15 +134,13 @@ internal static partial class Program
             // Edited, saved by hand while the server is slow: ↑ and "uploading", then saved there.
             await Proxy("mode=slow&delay=4");
             // No spaces typed in these cases: a burst of typed spaces is sometimes lost (E2E jobs 1177, 1186).
-            await TypeInto(c, id, "-second");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-second");
             doc = await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "uploading" && (string?)d["tabMark"] == "↑", "↑ and uploading while it goes up", 5000);
             notes.Add("while uploading: " + doc["status"] + " | tab " + doc["tabTitle"]);
             await Task.Delay(300);
             notes.Add("shot, uploading: " + SideBarShot("RT05-1-uploading"));
             // Typed on and saved again before the first upload is done: both go, the last one last.
-            await TypeInto(c, id, "-third");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-third");
             for (var i = 0; i < 4; i++) { await Task.Delay(500); Check((await RoundTrip(c, windowId)) < 2000, "the window answers while it uploads"); }
             await Proxy("mode=forward");
             doc = await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced" && d["tabMark"]?.Type == JTokenType.Null, "saved there, no mark", 60000);
@@ -140,8 +152,7 @@ internal static partial class Program
             notes.Add("shot, saved: " + SideBarShot("RT05-2-saved"));
 
             // A second save later works too.
-            await TypeInto(c, id, "-fourth");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-fourth");
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "synced", "the next save is up", 30000);
             await Eventually(async () => (await DavText(top + "2026/a.md"))?.Contains("-third-fourth") == true, 10000);
             Check((await DavText(top + "2026/a.md")) == (string)(await Get(c, id))["text"]!, "and the server has it");
@@ -178,8 +189,7 @@ internal static partial class Program
 
             await Task.Delay(1100); // WsgiDAV's tag has the time to the second
             await DavFile(top + "c.md", "# RT06\n\ntheirs\n");
-            await TypeInto(c, id, "-mine");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-mine");
             AutomationElement? dialog = null;
             Check(await Eventually(() => Task.FromResult((dialog = FindAnywhereInHost(window, "RemoteConflictDialog")) != null || FindNamed(window, "Keep mine", ControlType.Button) != null), 20000, 200), "the conflict dialog is shown");
             doc = await RemoteDoc(c, windowId);
@@ -200,8 +210,7 @@ internal static partial class Program
 
             await Task.Delay(1100);
             await DavFile(top + "c.md", "# RT06\n\ntheirs again\n");
-            await TypeInto(c, id, "-again");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-again");
             Check(await Eventually(() => Task.FromResult(FindNamed(window, "Reload", ControlType.Button) != null), 20000, 200), "the conflict dialog again");
             await ClickDialogButtonNamed(c, windowId, window, "Reload", DialogButton.Secondary);
             await Eventually(async () => ((string?)(await Get(c, id))["text"] ?? "").Contains("theirs again"), 10000);
@@ -290,8 +299,7 @@ internal static partial class Program
             Check(await Eventually(async () => (await DavText(top + "t.md"))?.Contains("two") == true, 30000, 500), "uploaded once the 30 s are up");
             notes.Add($"second upload {clock.Elapsed.TotalSeconds:0.0} s after typing");
             Check(clock.Elapsed > TimeSpan.FromSeconds(20), "the second upload waited for the throttle: " + clock.Elapsed);
-            await TypeInto(c, id, "-three");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-three");
             Check(await Eventually(async () => (await DavText(top + "t.md"))?.Contains("three") == true, 8000, 250), "Ctrl+S goes at once");
         }
         finally
@@ -324,6 +332,7 @@ internal static partial class Program
             var id = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/o.md", "o.md");
             await Proxy("mode=silent");
             await TypeInto(c, id, "-offline");
+            Check(await Eventually(async () => ((string?)(await Get(c, id))["text"] ?? "").Contains("-offline"), 5000, 100), "the document has the typed \"-offline\" before Ctrl+S");
             var clock = Stopwatch.StartNew();
             await SaveByKeys(c, windowId);
             await RemoteDocWhen(c, windowId, d => (bool?)d["saved"] == true, "saved here at once", 3000);
@@ -367,8 +376,7 @@ internal static partial class Program
             var remote = $"remote:{location}/r.md";
             var id = await OpenRemoteByTree(c, windowId, window, remote, "r.md");
             await Proxy("mode=silent");
-            await TypeInto(c, id, "-before-the-restart");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-before-the-restart");
             await RemoteDocWhen(c, windowId, d => ((JArray)d["pending"]!).Any(p => (string?)p == remote), "waiting to upload", 10000);
             c.Dispose();
             await RestartHost(notes);

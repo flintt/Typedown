@@ -84,8 +84,7 @@ internal static partial class Program
             // A 500 first (tried again in 5 s), the tab closed meanwhile, then the server full: the retry is refused while
             // the document is not shown.
             await Proxy("mode=flaky&every=1");
-            await TypeInto(c, id, "-unsent");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-unsent");
             await RemoteDocWhen(c, windowId, d => (string?)d["state"] == "retrying", "the first try failed, waiting", 20000);
             await c.Call("document.close", new { documentId = id });
             await Proxy("mode=full");
@@ -123,8 +122,7 @@ internal static partial class Program
             var (_, location) = await RemoteSetup(c, windowId, "RT20 " + run, top);
             var id = await OpenRemoteByTree(c, windowId, window, $"remote:{location}/q.md", "q.md");
             await Proxy("mode=slow&delay=2");
-            await TypeInto(c, id, "-at-the-exit");
-            await SaveByKeys(c, windowId);
+            await TypeThenSave(c, id, windowId, "-at-the-exit");
             await Task.Delay(300);
             var typed = (string?)(await Get(c, id))["text"];
             using var host = Process.GetProcessById(hostPid);
