@@ -361,6 +361,9 @@ internal static partial class Program
         var window = await WindowOf(windowId, c);
         // The strip kept with one tab left: hidden then, its resets after Close Others were none (w10 job 590).
         await c.Call("test.settings.set", new { windowId, name = "AlwaysShowTabBar", value = true });
+        // The side pane closed: left open by an earlier case (the remote ones), it leaves the strip room for two tabs, and
+        // td03-1's is scrolled out of sight when it is right-clicked below (two test PCs, three times, 2026-12-26).
+        await c.Call("window.setView", new { windowId, sidePane = new { open = false } });
         await Task.Delay(1500);
         var passesBefore = LogLines("tabs: states reset on ").Count;
         var perTabBefore = LogLines(" states CommonStates=").Count;
@@ -385,6 +388,12 @@ internal static partial class Program
             var closeBefore = LogLines("tabs: states reset on ").Count;
             AutomationElement? one = tabs.FirstOrDefault(t => t.Current.Name.Contains("td03-1"));
             Check(one != null, "td03-1's tab is in the strip");
+            // Still more tabs than the strip shows (a narrow window): scrolled to it first.
+            if (one!.Current.IsOffscreen && one.TryGetCurrentPattern(ScrollItemPattern.Pattern, out var scroll))
+            {
+                try { ((ScrollItemPattern)scroll).ScrollIntoView(); await Task.Delay(400); } catch (InvalidOperationException) { }
+                notes.Add("td03-1's tab scrolled into sight" + (one.Current.IsOffscreen ? " (still off screen)" : ""));
+            }
             await Click(window, one!, Mouse.Right);
             await Task.Delay(600);
             var others = await MenuEntry(window, "TabCloseOthersItem");
