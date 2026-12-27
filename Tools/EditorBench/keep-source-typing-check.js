@@ -8,7 +8,8 @@
 //      typed (at least 5 times - Muya reports at most every 250 ms in a long document; P2 alone: at most 4, after the
 //      pause), and after the pause it holds the page's text with all the letters, the file's own bullets and rule kept.
 //   Then in a table's cell (the local way leaves tables to the whole way):
-//   2. Letters then Ctrl going down (the host's shortcuts, Ctrl+Z, work on the text it holds): the host has them at once.
+//   2. Letters then Ctrl going down (the host's shortcuts, Ctrl+Z, work on the text it holds): the host has them at once
+//      (once Muya has reported them: its own 250 ms between reports is not what this checks).
 //   3. Letters then a flush (a save, a tab change): the flushed text has them, and so does the host's.
 //   4. Letters then a text from the host (an undo, a load): the report put off is not sent after it.
 const fs = require('fs');
@@ -71,13 +72,22 @@ const { ensureDoc300k } = require('./gen-doc300k');
     check(!!after.text && after.text.includes('y' + 'x'.repeat(20) + 'EDITHERE'), 'after the pause the host has all the letters');
     check(!!after.text && kept(after.text), "the file's own bullets, rule and table are kept in the host's text");
 
-    // 2. Ctrl down.
+    // 2. Ctrl down. In a document this long Muya itself reports at most every 250 ms (dispatchChangeContentChangeThrottled):
+    // a letter typed less than that after the last report is not reported yet, put off or not, and Ctrl does not hurry
+    // it (a save or a tab switch flushes it). So Ctrl goes down once Muya has reported all three letters and the page
+    // holds that report back (MERGE_DEFER_COST, at most MERGE_QUIET): a fixed 60 ms between the letters made it a race
+    // with the 250 ms - passed where three keys took 340 ms to type, failed on CI's faster runners (Typedown's v1.4.7 tag
+    // build, twice) and here with the letters typed at once.
     await fresh('TABLEHERE');
     for (let k = 0; k < 3; k++) { await page.keyboard.type('c'); await pause(60); }
+    const held = await page.waitForFunction(() => !window.__typedownMuya.contentChangeDue && window.__typedownReportDeferred?.() === true,
+      { polling: 5, timeout: 2000 }).then(() => true, () => false);
+    const beforeCtrl = await host();
     await page.keyboard.down('Control');
     await pause(30);
     const ctrl = await host();
     await page.keyboard.up('Control');
+    check(held && !(beforeCtrl.text && beforeCtrl.text.includes('ccc')), "Ctrl going down: before it, the letters are reported by Muya and held back by the page, not the host's yet");
     check(!!ctrl.text && ctrl.text.includes('ccc'), 'Ctrl going down: the host has the letters typed before it at once');
 
     // 3. A flush.
