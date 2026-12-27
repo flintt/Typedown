@@ -46,6 +46,7 @@ npm run check:source                          # 自动化写入依赖的源码�
 CI 的“Test editor integration”一步运行这些：
 
 <!-- BEGIN generated: editor-checks -->
+- `keep-source-typing-check.js`: Typing in a document not written as Muya writes it (the audit's P2, 2026-12-23).
 - `handshake-check.js`: Verifies the LoadFile -> FileLoaded handshake: FileLoaded must report the original source and the load's id, nothing for a superseded load may leak through, and no MarkdownChange precedes FileLoaded.
 - `reading-source-check.js`: Regression (source-text mapping stability): viewing a document must never rewrite its source.
 - `mermaid-lazy-check.js`: mermaid.min.js (3.5 MB) loads only when a document draws a diagram (public/lazy-mermaid.js): a document without one never requests it, a document with one requests it exactly once and the diagram is drawn.
@@ -148,7 +149,6 @@ CI 的“Test editor integration”一步运行这些：
 - `merge-render-check.js`: Delete at the end of a block and Backspace at the start of one, where the two blocks are joined (the performance review's P4): only the blocks around the join are drawn again, not the whole document (100k characters of paragraphs on the Linux test machine: 90-100 ms a key to the frame after before, 31-38 after).
 - `image-retry-check.js`: A picture that failed to load when first drawn - its file not there yet - is tried again when a document is loaded or the window gets the focus, in the same page (todo: "图片第一次显示时文件还不在…"; IM01 after JT03).
 - `image-requests-check.js`: Each local picture asked of the host once (the audit's P16, 2026-12-23): the page loaded a picture to test it, then put a second <img> on the page with a ?msec= key - another address, so the host (Cache-Control: no-store) read the file again and the picture was decoded twice.
-- `keep-source-typing-check.js`: Typing in a document not written as Muya writes it (the audit's P2, 2026-12-23).
 - `keep-source-local-check.js`: Keeping the reader's own text worked out for the part a change touched (services/keptSource.ts, the user's 2026-12-23 request "为啥不在较小的区域进行读取比较"): before, every change merged and read back the whole document - at 140,000 characters some 37 ms, at 300,000 some 78 (headless Chrome), the cost of the document's length and not of the change.
 - `review-matrix.js`: Review mode across documents, edits, places and modes (docs/todo.md "审阅模式"; the user, 2026-11-06: "经常出现修订了 一个小地方，出现大量删除和新加的内容").
 - `blank-jump-check.js`: The reader scrolls up into the part not drawn yet while a long document is still drawn (back at its end, as a tab switched back to): the rest is drawn at once (completeRender), and the window must then show what the reader scrolled to - not jump 100,000 px on (hp, 1.4.0: a 1.5 MB document back at its end, the wheel turned up 18,000 px, the page went from 371k to 272k 5 ms after the drawing ended, and was put back there on every later switch).
