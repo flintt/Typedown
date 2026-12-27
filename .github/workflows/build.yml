@@ -146,6 +146,9 @@ jobs:
         run: |
           export CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
           test -x "$CHROME"
+          # First: the check that failed last (keep-source-typing-check, Typedown's v1.4.7 tag build, twice, after
+          # some 45 minutes of the others) - a fix that does not hold shows in minutes. Put a check that failed here.
+          node keep-source-typing-check.js
           node handshake-check.js
           node reading-source-check.js
           node mermaid-lazy-check.js
@@ -248,7 +251,6 @@ jobs:
           node merge-render-check.js
           node image-retry-check.js
           node image-requests-check.js
-          node keep-source-typing-check.js
           node keep-source-local-check.js
           node review-matrix.js --quick
           node blank-jump-check.js
